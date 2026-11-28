@@ -1,0 +1,34 @@
+name: REFS regrid validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/regrid-validation.yml'
+permissions:
+  contents: read
+jobs:
+  regrid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: refs
+          channels: conda-forge
+          miniforge-version: latest
+      - shell: bash -el {0}
+        run: conda install -y -c conda-forge wgrib2
+      - shell: bash -el {0}
+        run: |
+          python scripts/sample_refs.py 20261127 --download
+          python scripts/validate_regrid.py sample/*.grib2
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: regrid-sample
+          path: sample/*.15km.grib2
+          retention-days: 7
