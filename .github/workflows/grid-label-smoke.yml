@@ -1,0 +1,52 @@
+name: Grid and label smoke test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/grid-label-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: refs
+          channels: conda-forge
+          miniforge-version: latest
+      - shell: bash -el {0}
+        run: conda install -y -c conda-forge wgrib2 numpy scipy
+      - shell: bash -el {0}
+        run: |
+          python scripts/sample_refs.py 20261127 --download
+          python scripts/validate_regrid.py sample/*mean*.grib2
+          python scripts/extract_grid.py sample/refs.t12z.mean.f01.conus.15km.grib2 sample/grid.npz
+          python - <<'PY'
+          import numpy as np
+          import csv
+          g=np.load("sample/grid.npz")
+          with open("sample/synthetic_reports.csv","w") as f:
+              w=csv.writer(f)
+              w.writerow(["valid_time","lat","lon","hazard","magnitude"])
+              w.writerow(["2026-11-27T12:30:00Z",g["lat"][100,180],g["lon"][100,180],"tor",2])
+          PY
+          python scripts/label_events.py sample/grid.npz sample/synthetic_reports.csv 2026-11-27T13:00:00Z sample/synthetic_labels.npz
+          python - <<'PY'
+          import numpy as np
+          y=np.load("sample/synthetic_labels.npz")["labels"]
+          assert y.shape==(6,211,358)
+          assert y[0,100,180]==y[1,100,180]==1
+          assert y[2:].sum()==0
+          print("Synthetic positive cells:",y.sum(axis=(1,2)))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-label-smoke
+          path: |
+            sample/grid.npz
+            sample/synthetic_labels.npz
+            sample/synthetic_reports.csv
+          retention-days: 7
