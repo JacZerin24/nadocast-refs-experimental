@@ -1,0 +1,3 @@
+# Label design (provisional)
+
+Six hazards: tornado, EF2+ tornado, hail >=1 and >=2 inches, wind >=50 and >=65 knots. Hourly interval [valid_end - 1h, valid_end), radius 25 statute miles, great-circle distance. Input must be quality-controlled UTC point reports. Tornado paths, unknown magnitudes, estimated vs measured winds, duplicates, reporting biases, missing observation periods and report revisions require explicit upstream treatment. A zero label is no qualifying report, not proof of no severe weather. Do not train on unverified coverage. Use event-blocked splits, grouping all cycles verifying on the same episode.
