@@ -1,0 +1,31 @@
+name: Live REFS validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/live-validation.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/sample_refs.py 20261127 --download
+      - run: python scripts/report_crosswalk.py
+      - run: |
+          python scripts/audit_archive.py > archive.json
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-metadata
+          path: |
+            sample/*.idx
+            sample/*.json
+            archive.json
+          retention-days: 7
