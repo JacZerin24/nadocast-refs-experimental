@@ -1,0 +1,15 @@
+{
+  "status": "provisional",
+  "source": "https://github.com/brianhempel/nadocast/blob/master/lib/refs_downsample_grid_commands.rb",
+  "projection": "lambert",
+  "lov": 262.5,
+  "latin1": 38.5,
+  "latin2": 38.5,
+  "lat1": 21.201847,
+  "lon1": 237.318839,
+  "nx": 358,
+  "ny": 211,
+  "dx_m": 15000,
+  "dy_m": 15000,
+  "winds": "grid"
+}
