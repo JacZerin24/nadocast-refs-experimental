@@ -1,0 +1,906 @@
+{
+  "source_run": 46162313230,
+  "status": "provisional",
+  "rows": [
+    {
+      "href": "CAPE:90-0 mb above ground:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CAPE:90-0 mb above ground:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "CAPE:180-0 mb above ground:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CAPE:180-0 mb above ground:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "CAPE:surface:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CAPE:surface:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "CIN:90-0 mb above ground:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CIN:90-0 mb above ground:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "CIN:180-0 mb above ground:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CIN:180-0 mb above ground:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "CIN:surface:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CIN:surface:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "HLCY:3000-0 m above ground:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HLCY:3000-0 m above ground:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "HGT:250 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HGT:250 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "HGT:500 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HGT:500 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "HGT:700 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HGT:700 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "HGT:850 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HGT:850 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "HGT:925 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HGT:925 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "SOILW:0-0.1 m below ground:hour fcst:wt ens mean",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "TSOIL:0-0.1 m below ground:hour fcst:wt ens mean",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "UGRD:250 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "UGRD:250 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "UGRD:500 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "UGRD:500 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "UGRD:700 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "UGRD:700 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "UGRD:850 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "UGRD:850 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "UGRD:925 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "UGRD:925 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "VGRD:250 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "VGRD:250 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "VGRD:500 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "VGRD:500 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "VGRD:700 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "VGRD:700 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "VGRD:850 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "VGRD:850 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "VGRD:925 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "VGRD:925 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "VVEL:700 mb:hour fcst:wt ens mean",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "TMP:250 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "TMP:250 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "TMP:500 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "TMP:500 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "TMP:700 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "TMP:700 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "TMP:850 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "TMP:850 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "TMP:925 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "TMP:925 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "TMP:2 m above ground:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "TMP:2 m above ground:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "DPT:500 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "DPT:500 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "DPT:700 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "DPT:700 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "DPT:850 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "DPT:850 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "DPT:925 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "DPT:925 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "DPT:2 m above ground:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "DPT:2 m above ground:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "RH:700 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "RH:700 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "PWAT:entire atmosphere:hour fcst:wt ens mean",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "VIS:surface:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "VIS:surface:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "HGT:cloud base:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HGT:cloud base:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "LCDC:low cloud layer:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "LCDC:low cloud layer:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "MCDC:middle cloud layer:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "MCDC:middle cloud layer:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "HCDC:high cloud layer:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HCDC:high cloud layer:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "TCDC:entire atmosphere:hour fcst:wt ens mean",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "CRAIN:surface:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CRAIN:surface:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "CFRZR:surface:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CFRZR:surface:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "CICEP:surface:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CICEP:surface:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "CSNOW:surface:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CSNOW:surface:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "WIND:10 m above ground:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "WIND:10 m above ground:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "WIND:850 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "WIND:850 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "WIND:80 m above ground:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "WIND:80 m above ground:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "WIND:925 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "WIND:925 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "WIND:250 mb:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "WIND:250 mb:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "VVEL:700-500 mb:hour fcst:wt ens mean",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "VWSH:surface:hour fcst:wt ens mean",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "HINDEX:surface:hour fcst:wt ens mean",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "VWSH:6000-0 m above ground:hour fcst:wt ens mean",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "HGT:cloud ceiling:hour fcst:wt ens mean",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HGT:cloud ceiling:hour fcst:wt ens mean"
+      ]
+    },
+    {
+      "href": "REFD:1000 m above ground:hour fcst:prob >30",
+      "status": "neighborhood_candidate",
+      "candidates": [
+        "REFD:1000 m above ground:hour fcst:prob >30:prob fcst 0/14:Neighborhood Probability"
+      ]
+    },
+    {
+      "href": "REFD:1000 m above ground:hour fcst:prob >40",
+      "status": "neighborhood_candidate",
+      "candidates": [
+        "REFD:1000 m above ground:hour fcst:prob >40:prob fcst 0/14:Neighborhood Probability"
+      ]
+    },
+    {
+      "href": "REFD:1000 m above ground:hour fcst:prob >50",
+      "status": "neighborhood_candidate",
+      "candidates": [
+        "REFD:1000 m above ground:hour fcst:prob >50:prob fcst 0/14:Neighborhood Probability"
+      ]
+    },
+    {
+      "href": "MAXREF:1000 m above ground:hour fcst:prob >40",
+      "status": "neighborhood_candidate",
+      "candidates": [
+        "MAXREF:1000 m above ground:hour fcst:prob >40:prob fcst 0/14:Neighborhood Probability"
+      ]
+    },
+    {
+      "href": "MAXREF:1000 m above ground:hour fcst:prob >50",
+      "status": "neighborhood_candidate",
+      "candidates": [
+        "MAXREF:1000 m above ground:hour fcst:prob >50:prob fcst 0/14:Neighborhood Probability"
+      ]
+    },
+    {
+      "href": "REFC:entire atmosphere:hour fcst:prob >10",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "REFC:entire atmosphere:hour fcst:prob >20",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "REFC:entire atmosphere:hour fcst:prob >30",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "REFC:entire atmosphere:hour fcst:prob >40",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "REFC:entire atmosphere:hour fcst:prob >50",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "RETOP:entire atmosphere:hour fcst:prob >6096",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "RETOP:entire atmosphere:hour fcst:prob >9144",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "RETOP:entire atmosphere:hour fcst:prob >10668",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "RETOP:entire atmosphere:hour fcst:prob >12192",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "RETOP:entire atmosphere:hour fcst:prob >15240",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "MAXUVV:400-1000 mb:hour fcst:prob >1",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "MAXUVV:400-1000 mb:hour fcst:prob >10",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "MAXUVV:400-1000 mb:hour fcst:prob >20",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "MXUPHL:5000-2000 m above ground:hour fcst:prob >25",
+      "status": "neighborhood_candidate",
+      "candidates": [
+        "MXUPHL:5000-2000 m above ground:hour fcst:prob >25:prob fcst 0/14:Neighborhood Probability"
+      ]
+    },
+    {
+      "href": "CAPE:90-0 mb above ground:hour fcst:prob >500",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CAPE:90-0 mb above ground:hour fcst:prob >500:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "CAPE:90-0 mb above ground:hour fcst:prob >1000",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CAPE:90-0 mb above ground:hour fcst:prob >1000:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "CAPE:90-0 mb above ground:hour fcst:prob >1500",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CAPE:90-0 mb above ground:hour fcst:prob >1500:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "CAPE:90-0 mb above ground:hour fcst:prob >2000",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CAPE:90-0 mb above ground:hour fcst:prob >2000:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "CAPE:90-0 mb above ground:hour fcst:prob >3000",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CAPE:90-0 mb above ground:hour fcst:prob >3000:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "CIN:90-0 mb above ground:hour fcst:prob <0",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CIN:90-0 mb above ground:hour fcst:prob <0:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "CIN:90-0 mb above ground:hour fcst:prob <-50",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CIN:90-0 mb above ground:hour fcst:prob <-50:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "CIN:90-0 mb above ground:hour fcst:prob <-100",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CIN:90-0 mb above ground:hour fcst:prob <-100:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "CIN:90-0 mb above ground:hour fcst:prob <-400",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CIN:90-0 mb above ground:hour fcst:prob <-400:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "HLCY:3000-0 m above ground:hour fcst:prob >100",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HLCY:3000-0 m above ground:hour fcst:prob >100:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "HLCY:3000-0 m above ground:hour fcst:prob >200",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HLCY:3000-0 m above ground:hour fcst:prob >200:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "HLCY:3000-0 m above ground:hour fcst:prob >400",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HLCY:3000-0 m above ground:hour fcst:prob >400:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "TMP:2 m above ground:hour fcst:prob <273.15",
+      "status": "metadata_candidate",
+      "candidates": [
+        "TMP:2 m above ground:hour fcst:prob <273.15:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "DPT:2 m above ground:hour fcst:prob >283.15",
+      "status": "metadata_candidate",
+      "candidates": [
+        "DPT:2 m above ground:hour fcst:prob >283.15:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "DPT:2 m above ground:hour fcst:prob >285.93",
+      "status": "metadata_candidate",
+      "candidates": [
+        "DPT:2 m above ground:hour fcst:prob >285.93:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "DPT:2 m above ground:hour fcst:prob >288.71",
+      "status": "metadata_candidate",
+      "candidates": [
+        "DPT:2 m above ground:hour fcst:prob >288.71:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "DPT:2 m above ground:hour fcst:prob >291.48",
+      "status": "metadata_candidate",
+      "candidates": [
+        "DPT:2 m above ground:hour fcst:prob >291.48:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "DPT:2 m above ground:hour fcst:prob >294.26",
+      "status": "metadata_candidate",
+      "candidates": [
+        "DPT:2 m above ground:hour fcst:prob >294.26:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "PWAT:entire atmosphere:hour fcst:prob >25",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "PWAT:entire atmosphere:hour fcst:prob >37.5",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "PWAT:entire atmosphere:hour fcst:prob >50",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "VIS:surface:hour fcst:prob <400",
+      "status": "metadata_candidate",
+      "candidates": [
+        "VIS:surface:hour fcst:prob <400:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "VIS:surface:hour fcst:prob <800",
+      "status": "metadata_candidate",
+      "candidates": [
+        "VIS:surface:hour fcst:prob <800:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "VIS:surface:hour fcst:prob <1600",
+      "status": "metadata_candidate",
+      "candidates": [
+        "VIS:surface:hour fcst:prob <1600:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "VIS:surface:hour fcst:prob <3200",
+      "status": "metadata_candidate",
+      "candidates": [
+        "VIS:surface:hour fcst:prob <3200:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "VIS:surface:hour fcst:prob <6400",
+      "status": "metadata_candidate",
+      "candidates": [
+        "VIS:surface:hour fcst:prob <6400:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "CRAIN:surface:hour fcst:prob >=1 <0",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CRAIN:surface:hour fcst:prob >=1 <0:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "CFRZR:surface:hour fcst:prob >=1 <0",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CFRZR:surface:hour fcst:prob >=1 <0:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "CICEP:surface:hour fcst:prob >=1 <0",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CICEP:surface:hour fcst:prob >=1 <0:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "CSNOW:surface:hour fcst:prob >=1 <0",
+      "status": "metadata_candidate",
+      "candidates": [
+        "CSNOW:surface:hour fcst:prob >=1 <0:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "WIND:10 m above ground:hour fcst:prob >10.3",
+      "status": "neighborhood_candidate",
+      "candidates": [
+        "WIND:10 m above ground:hour fcst:prob >10.3:prob fcst 0/14:Neighborhood Probability"
+      ]
+    },
+    {
+      "href": "WIND:10 m above ground:hour fcst:prob >15.4",
+      "status": "neighborhood_candidate",
+      "candidates": [
+        "WIND:10 m above ground:hour fcst:prob >15.4:prob fcst 0/14:Neighborhood Probability"
+      ]
+    },
+    {
+      "href": "WIND:10 m above ground:hour fcst:prob >20.6",
+      "status": "neighborhood_candidate",
+      "candidates": [
+        "WIND:10 m above ground:hour fcst:prob >20.6:prob fcst 0/14:Neighborhood Probability"
+      ]
+    },
+    {
+      "href": "WIND:80 m above ground:hour fcst:prob >10.3",
+      "status": "metadata_candidate",
+      "candidates": [
+        "WIND:80 m above ground:hour fcst:prob >10.3:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "WIND:80 m above ground:hour fcst:prob >15.4",
+      "status": "metadata_candidate",
+      "candidates": [
+        "WIND:80 m above ground:hour fcst:prob >15.4:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "WIND:80 m above ground:hour fcst:prob >20.6",
+      "status": "metadata_candidate",
+      "candidates": [
+        "WIND:80 m above ground:hour fcst:prob >20.6:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "WIND:850 mb:hour fcst:prob >10.3",
+      "status": "metadata_candidate",
+      "candidates": [
+        "WIND:850 mb:hour fcst:prob >10.3:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "WIND:850 mb:hour fcst:prob >20.6",
+      "status": "metadata_candidate",
+      "candidates": [
+        "WIND:850 mb:hour fcst:prob >20.6:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "WIND:850 mb:hour fcst:prob >30.9",
+      "status": "metadata_candidate",
+      "candidates": [
+        "WIND:850 mb:hour fcst:prob >30.9:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "WIND:850 mb:hour fcst:prob >41.2",
+      "status": "metadata_candidate",
+      "candidates": [
+        "WIND:850 mb:hour fcst:prob >41.2:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "WIND:850 mb:hour fcst:prob >51.5",
+      "status": "metadata_candidate",
+      "candidates": [
+        "WIND:850 mb:hour fcst:prob >51.5:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "WIND:850-300 mb:hour fcst:prob <5",
+      "status": "metadata_candidate",
+      "candidates": [
+        "WIND:850-300 mb:hour fcst:prob <5:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "FLGHT:surface:hour fcst:prob >=1 <2",
+      "status": "metadata_candidate",
+      "candidates": [
+        "FLGHT:surface:hour fcst:prob >=1 <2:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "FLGHT:surface:hour fcst:prob >=2 <3",
+      "status": "metadata_candidate",
+      "candidates": [
+        "FLGHT:surface:hour fcst:prob >=2 <3:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "FLGHT:surface:hour fcst:prob >=3 <4",
+      "status": "metadata_candidate",
+      "candidates": [
+        "FLGHT:surface:hour fcst:prob >=3 <4:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "FLGHT:surface:hour fcst:prob >=4 <0",
+      "status": "metadata_candidate",
+      "candidates": [
+        "FLGHT:surface:hour fcst:prob >=4 <0:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "VWSH:surface:hour fcst:prob >10.3",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "JFWPRB:10 m above ground:hour fcst:prob >=9 <20",
+      "status": "metadata_candidate",
+      "candidates": [
+        "JFWPRB:10 m above ground:hour fcst:prob >=9 <20:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "HINDEX:surface:hour fcst:prob >=2 <5",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "HINDEX:surface:hour fcst:prob >=5 <6",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "HINDEX:surface:hour fcst:prob >=6 <7",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "VWSH:6000-0 m above ground:hour fcst:prob >10.3",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "VWSH:6000-0 m above ground:hour fcst:prob >15.4",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "VWSH:6000-0 m above ground:hour fcst:prob >20.6",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "VWSH:6000-0 m above ground:hour fcst:prob >25.7",
+      "status": "unmatched",
+      "candidates": []
+    },
+    {
+      "href": "HGT:cloud ceiling:hour fcst:prob <305",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HGT:cloud ceiling:hour fcst:prob <305:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "HGT:cloud ceiling:hour fcst:prob <610",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HGT:cloud ceiling:hour fcst:prob <610:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "HGT:cloud ceiling:hour fcst:prob <915",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HGT:cloud ceiling:hour fcst:prob <915:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "HGT:cloud ceiling:hour fcst:prob <1372",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HGT:cloud ceiling:hour fcst:prob <1372:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "HGT:cloud ceiling:hour fcst:prob <1830",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HGT:cloud ceiling:hour fcst:prob <1830:prob fcst 0/14"
+      ]
+    },
+    {
+      "href": "HGT:cloud ceiling:hour fcst:prob <3050",
+      "status": "metadata_candidate",
+      "candidates": [
+        "HGT:cloud ceiling:hour fcst:prob <3050:prob fcst 0/14"
+      ]
+    }
+  ]
+}
