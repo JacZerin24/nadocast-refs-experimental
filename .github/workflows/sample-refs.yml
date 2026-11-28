@@ -1,0 +1,42 @@
+name: REFS sample and crosswalk
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: UTC date YYYYMMDD
+        required: true
+        default: '20261127'
+      download:
+        description: Include two GRIB2 files
+        type: boolean
+        default: false
+  push:
+    paths:
+      - 'scripts/sample_refs.py'
+      - '.github/workflows/sample-refs.yml'
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - env:
+          DATE: ${{ inputs.date || '20261127' }}
+          DOWNLOAD: ${{ inputs.download || false }}
+        run: |
+          if [ "$DOWNLOAD" = true ]; then
+            python scripts/sample_refs.py "$DATE" --download
+          else
+            python scripts/sample_refs.py "$DATE"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refs-sample
+          path: sample/
+          retention-days: 7
