@@ -1,0 +1,58 @@
+name: Historical coverage and predictor packing
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/coverage-and-pack.yml'
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p coverage
+          python scripts/coverage_dates.py noaa-rrfs-pds retro_output_final/ > coverage/retro.json
+          python scripts/coverage_dates.py noaa-rrfs-ops-pds refs. > coverage/ops.json
+          python scripts/coverage_dates.py noaa-href-pds href. > coverage/href.json
+          python - <<'PY'
+          import json,pathlib
+          for p in pathlib.Path("coverage").glob("*.json"):
+              r=json.loads(p.read_text())
+              dates=sorted(r["dates"])
+              print(p.name,len(dates),dates[:5],dates[-5:], "errors",r["errors"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: refs
+          channels: conda-forge
+          miniforge-version: latest
+      - shell: bash -el {0}
+        run: conda install -y -c conda-forge wgrib2 numpy
+      - shell: bash -el {0}
+        run: |
+          python scripts/sample_refs.py 20261127 --download
+          python scripts/validate_regrid.py sample/*.grib2
+          python scripts/pack_predictors.py sample/predictors.npz sample/*mean*.15km.grib2 sample/*prob*.15km.grib2
+          python - <<'PY'
+          import numpy as np
+          with np.load("sample/predictors.npz") as f:
+              assert f["X"].shape==(211,211,358)
+              print(f["X"].shape)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: predictors
+          path: sample/predictors.npz
+          retention-days: 7
