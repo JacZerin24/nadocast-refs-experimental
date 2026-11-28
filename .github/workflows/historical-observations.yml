@@ -1,0 +1,23 @@
+name: Historical observations
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/historical-observations.yml'
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/collect_spc.py 2024 observations
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spc-2024
+          path: observations/
+          retention-days: 7
