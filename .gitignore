@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+data/
+artifacts/
+*.grib2
+*.nc
+inventory.json
