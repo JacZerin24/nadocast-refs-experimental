@@ -13,7 +13,7 @@ def scan(bucket,prefix,depth=3):
         if p in visited: continue
         visited.add(p)
         try:
-            children=prefixes(bucket,p)
+            children=list(prefixes(bucket,p))
         except Exception as e:
             errors.append({"prefix":p,"error":str(e)})
             continue
