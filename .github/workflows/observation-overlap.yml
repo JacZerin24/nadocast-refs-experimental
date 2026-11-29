@@ -1,0 +1,29 @@
+name: Observation overlap audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/observation-overlap.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import urllib.request,csv,io,json
+          from collections import Counter
+          for year in (2024,2025,2026):
+              for kind in ("torn","hail","wind"):
+                  url=f"https://www.spc.noaa.gov/wcm/data/{year}_{kind}.csv"
+                  try:
+                      with urllib.request.urlopen(url,timeout=45) as r:
+                          rows=list(csv.DictReader(io.StringIO(r.read().decode("utf-8-sig"))))
+                      dates=sorted(r["date"] for r in rows)
+                      print(json.dumps(dict(url=url,count=len(rows),first=dates[0],last=dates[-1],overlap=sum("2026-08-12"<=d<="2026-11-28" for d in dates),magnitudes=dict(Counter(r["mag"] for r in rows)) if kind=="torn" else {})))
+                  except Exception as e:
+                      print(json.dumps(dict(url=url,error=str(e))))
+          PY
