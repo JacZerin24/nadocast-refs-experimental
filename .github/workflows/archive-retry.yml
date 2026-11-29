@@ -1,0 +1,42 @@
+name: Archive coverage retry
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/archive-retry.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: retro
+            bucket: noaa-rrfs-pds
+            prefix: retro_output_final/
+          - name: ops
+            bucket: noaa-rrfs-ops-pds
+            prefix: refs.
+          - name: href
+            bucket: noaa-href-pds
+            prefix: href.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python scripts/coverage_dates.py "${{ matrix.bucket }}" "${{ matrix.prefix }}" > coverage.json
+          python - <<'PY'
+          import json
+          r=json.load(open("coverage.json"))
+          dates=sorted(r["dates"])
+          print("Candidate dates:",len(dates),dates[:10],dates[-10:])
+          print("Example paths:",list(r["dates"].items())[:3])
+          print("Listing errors:",r["errors"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-${{ matrix.name }}
+          path: coverage.json
