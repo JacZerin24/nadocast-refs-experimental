@@ -1,6 +1,6 @@
 """Normalize SPC annual historical tornado/hail/wind CSVs.
 SPC historical files use fixed CST (UTC-6); verify source documentation
-before using other datasets. Unknown magnitudes are excluded and counted.
+before using other datasets. Unrated tornadoes (-9) are retained for the general tornado target.
 """
 import argparse
 import csv
@@ -19,9 +19,9 @@ def normalize(rows, hazard):
         try:
             dt = datetime.fromisoformat(row["date"]+"T"+row["time"]).replace(tzinfo=CST).astimezone(timezone.utc)
             lat, lon, mag = (float(row[k]) for k in ("slat","slon","mag"))
-            if not all(map(math.isfinite,(lat,lon,mag))) or not 15<=lat<=60 or not -180<=lon<=-50 or mag<0:
+            if not all(map(math.isfinite,(lat,lon,mag))) or not 15<=lat<=60 or not -180<=lon<=-50 or (mag<0 and not (hazard=="tor" and mag==-9)):
                 raise ValueError("invalid coordinates or magnitude")
-            if hazard=="tor" and mag not in range(6):
+            if hazard=="tor" and mag not in (*range(6),-9):
                 raise ValueError("unknown tornado rating")
             key = (dt.isoformat(),lat,lon,hazard,mag)
         except (ValueError,KeyError,TypeError):
