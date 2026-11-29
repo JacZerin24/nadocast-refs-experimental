@@ -1,0 +1,31 @@
+name: Operational REFS inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/operational-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python scripts/operational_inventory.py 2026-08-12 2026-11-28 > inventory.json
+          python - <<'PY'
+          import json
+          r=json.load(open("inventory.json"))
+          good=[x for x in r if "cycles" in x]
+          cycles=[c for x in good for c in x["cycles"].values()]
+          print("Days listed:",len(good),"Errors:",len(r)-len(good))
+          print("Paired hours:",sum(len(c["paired"]) for c in cycles))
+          print("Complete 60h cycles:",sum(not c["missing"] for c in cycles))
+          print("Errors:",[x for x in r if "error" in x])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: operational-inventory
+          path: inventory.json
