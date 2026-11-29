@@ -1,0 +1,35 @@
+name: Real preliminary training sample
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/real-sample.yml'
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: refs
+          channels: conda-forge
+          miniforge-version: latest
+      - shell: bash -el {0}
+        run: conda install -y -c conda-forge wgrib2 numpy scipy
+      - shell: bash -el {0}
+        run: |
+          python scripts/sample_refs.py 20260812 --cycle 12 --hour 12 --download
+          python scripts/validate_regrid.py sample/*.grib2
+          python scripts/extract_grid.py sample/refs.t12z.mean.f12.conus.15km.grib2 sample/grid.npz
+          python scripts/pack_predictors.py sample/predictors.npz sample/*mean*.15km.grib2 sample/*prob*.15km.grib2
+          python scripts/build_preliminary_sample.py sample/predictors.npz sample/grid.npz 2026-08-12T12:00:00Z 12 sample/training.npz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preliminary-training-sample
+          path: |
+            sample/training.npz
+            sample/observations/
+          retention-days: 7
