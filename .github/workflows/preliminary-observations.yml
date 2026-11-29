@@ -1,0 +1,23 @@
+name: Preliminary SPC observation probe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/preliminary-observations.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for day in 2026-08-12 2026-09-15 2026-10-15 2026-11-27; do
+            python scripts/preliminary_spc.py "$day" "preliminary/$day"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preliminary-observations
+          path: preliminary/
+          retention-days: 7
