@@ -3,6 +3,8 @@ import argparse
 import json
 import re
 import shutil
+import subprocess
+import urllib.error
 import urllib.request
 from pathlib import Path
 from datetime import datetime
@@ -44,13 +46,15 @@ def main():
     report = {}
     for product in ("mean","prob"):
         source = url(a.date,a.cycle,product,a.hour)
-        with urllib.request.urlopen(source+".idx", timeout=60) as response:
-            index = response.read().decode()
-        if not index.strip():
-            raise RuntimeError("Empty index")
         filename = source.rsplit("/",1)[-1]
-        (a.output/(filename+".idx")).write_text(index)
-        report[product] = compare(product,index)
+        try:
+            with urllib.request.urlopen(source+".idx", timeout=60) as response:
+                index = response.read().decode()
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404 or not a.download:
+                raise
+            index = None
+            print("Missing remote index:",source+".idx")
         if a.download:
             target = a.output/filename
             partial = target.with_suffix(".part")
@@ -63,6 +67,12 @@ def main():
                 if inp.read() != b"7777":
                     raise RuntimeError("Incomplete GRIB file")
             partial.replace(target)
+            if index is None:
+                index = subprocess.check_output(['wgrib2',str(target),'-s'],text=True)
+        if not index or not index.strip():
+            raise RuntimeError('Empty index')
+        (a.output/(filename+'.idx')).write_text(index)
+        report[product] = compare(product,index)
     (a.output/"crosswalk.json").write_text(json.dumps(report,indent=2))
 
 if __name__ == "__main__":
