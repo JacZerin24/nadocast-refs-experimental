@@ -68,3 +68,10 @@ jobs:
         with:
           name: pilot-schema
           path: pilot-schema.json
+      - run: pip install scipy lightgbm
+      - run: python scripts/train_pilot.py pilot pilot-models
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engineering-only-models
+          path: pilot-models/
+          retention-days: 7
