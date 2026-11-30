@@ -1,0 +1,27 @@
+name: Verified pilot case selection
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/case-selection.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: severe-episode-inventory
+          run-id: 46428343348
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: inventory
+      - run: python scripts/select_cases.py inventory/inventory.json selected-cases.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: selected-cases
+          path: selected-cases.json
+          retention-days: 7
