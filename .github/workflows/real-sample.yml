@@ -21,11 +21,19 @@ jobs:
         run: conda install -y -c conda-forge wgrib2 numpy scipy
       - shell: bash -el {0}
         run: |
-          python scripts/sample_refs.py 20260812 --cycle 12 --hour 12 --download
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          from operational_inventory import scan_day
+          from datetime import date
+          for day in (date(2026,8,12),date(2026,9,15)):
+              print(scan_day(day))
+          PY
+          python scripts/sample_refs.py 20260915 --cycle 12 --hour 12 --download
           python scripts/validate_regrid.py sample/*.grib2
           python scripts/extract_grid.py sample/refs.t12z.mean.f12.conus.15km.grib2 sample/grid.npz
           python scripts/pack_predictors.py sample/predictors.npz sample/*mean*.15km.grib2 sample/*prob*.15km.grib2
-          python scripts/build_preliminary_sample.py sample/predictors.npz sample/grid.npz 2026-08-12T12:00:00Z 12 sample/training.npz
+          python scripts/build_preliminary_sample.py sample/predictors.npz sample/grid.npz 2026-09-15T12:00:00Z 12 sample/training.npz
       - uses: actions/upload-artifact@v4
         with:
           name: preliminary-training-sample
