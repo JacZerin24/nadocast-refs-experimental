@@ -1,0 +1,68 @@
+name: Expanded pilot dataset
+on:
+  workflow_dispatch:
+    inputs:
+      selection_run:
+        description: Successful case selection run ID
+        required: true
+        default: '46429366644'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: selected-cases
+          run-id: ${{ inputs.selection_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - id: plan
+        run: |
+          python - <<'PY'
+          import json,os
+          rows=json.load(open("selected-cases.json"))
+          assert 1<=len(rows)<=50
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              print("matrix="+json.dumps({"include":[dict(id=i,init=r["init"],day=r["init"][:10].replace("-",""),cycle=r["init"][11:13],lead=r["lead"]) for i,r in enumerate(rows)]},separators=(",",":")),file=f)
+          PY
+  sample:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: refs
+          channels: conda-forge
+          miniforge-version: latest
+          python-version: '3.12'
+      - shell: bash -el {0}
+        run: conda install -y -c conda-forge wgrib2 numpy scipy
+      - shell: bash -el {0}
+        env:
+          DAY: ${{ matrix.day }}
+          CYCLE: ${{ matrix.cycle }}
+          LEAD: ${{ matrix.lead }}
+          INIT: ${{ matrix.init }}
+        run: |
+          python scripts/sample_refs.py "$DAY" --cycle "$CYCLE" --hour "$LEAD" --download
+          python scripts/validate_regrid.py sample/*.grib2
+          python scripts/extract_grid.py sample/*mean*.15km.grib2 sample/grid.npz
+          python scripts/pack_predictors.py sample/predictors.npz sample/*mean*.15km.grib2 sample/*prob*.15km.grib2
+          python scripts/build_preliminary_sample.py sample/predictors.npz sample/grid.npz "$INIT" "$LEAD" sample/training.npz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expanded-${{ matrix.id }}
+          path: |
+            sample/training.npz
+            sample/observations/manifest.json
+          retention-days: 7
