@@ -68,7 +68,7 @@ jobs:
         with:
           name: pilot-schema
           path: pilot-schema.json
-      - run: pip install scipy lightgbm
+      - run: pip install scipy lightgbm scikit-learn
       - run: python scripts/train_pilot.py pilot pilot-models
       - uses: actions/upload-artifact@v4
         with:
