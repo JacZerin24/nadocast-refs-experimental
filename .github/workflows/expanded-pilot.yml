@@ -1,5 +1,8 @@
 name: Expanded pilot dataset
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/expanded-pilot.yml']
   workflow_dispatch:
     inputs:
       selection_run:
@@ -18,7 +21,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: selected-cases
-          run-id: ${{ inputs.selection_run }}
+          run-id: ${{ inputs.selection_run || '46429366644' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - id: plan
         run: |
