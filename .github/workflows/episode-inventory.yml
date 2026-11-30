@@ -1,0 +1,20 @@
+name: Preliminary severe episode inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/episode-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/rank_episodes.py 2026-08-13 2026-11-28 episode-inventory
+      - uses: actions/upload-artifact@v4
+        with:
+          name: severe-episode-inventory
+          path: episode-inventory/
+          retention-days: 7
