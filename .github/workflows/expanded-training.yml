@@ -1,0 +1,32 @@
+name: Expanded multi-event engineering training
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/expanded-training.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: expanded-*
+          run-id: 46430907961
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: expanded
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy lightgbm scikit-learn
+      - run: python scripts/train_expanded.py expanded expanded-models
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expanded-engineering-results
+          path: expanded-models/
+          retention-days: 7
