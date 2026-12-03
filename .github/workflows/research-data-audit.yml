@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/research-data-audit.yml'
+      - 'scripts/research_archive_probe.py'
 permissions:
   contents: read
 jobs:
