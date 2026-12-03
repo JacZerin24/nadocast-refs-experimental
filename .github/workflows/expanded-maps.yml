@@ -1,0 +1,38 @@
+name: Expanded engineering score maps
+on:
+  workflow_run:
+    workflows: ["Expanded multi-event engineering training"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      training_run:
+        description: Successful expanded training run ID
+        required: true
+        default: '47001933943'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  maps:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: expanded-engineering-results
+          run-id: ${{ inputs.training_run || github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: results
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy matplotlib
+      - run: python scripts/plot_expanded_scores.py results maps
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engineering-score-maps
+          path: maps/
+          retention-days: 7
