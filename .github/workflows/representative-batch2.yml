@@ -1,0 +1,122 @@
+name: Representative dataset audit and second batch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/representative-batch2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: representative-sampling-plan
+          run-id: 47023740264
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: plan
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: representative-[0-9]*
+          run-id: 47023740264
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: first
+      - run: python scripts/audit_representative.py plan/full-plan.json first --per-stratum 3 --output first-audit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: first-representative-audit
+          path: first-audit/
+          retention-days: 30
+      - id: plan
+        run: |
+          python - <<'PY'
+          import json,os,sys
+          sys.path.insert(0,"scripts")
+          from audit_representative import prefix_plan
+          full=json.load(open("plan/full-plan.json"))
+          first={r["id"] for r in prefix_plan(full,3)}
+          rows=[r for r in prefix_plan(full,6) if r["id"] not in first]
+          assert len(rows)==27
+          matrix={"include":[dict(id=r["id"],init=r["init"],day=r["init"][:10].replace("-",""),cycle=r["init"][11:13],lead=r["lead"]) for r in rows]}
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              print("matrix="+json.dumps(matrix,separators=(",",":")),file=f)
+          PY
+  sample:
+    needs: audit
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.audit.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: refs
+          channels: conda-forge
+          miniforge-version: latest
+          python-version: '3.12'
+      - shell: bash -el {0}
+        run: conda install -y -c conda-forge wgrib2 numpy scipy
+      - shell: bash -el {0}
+        env:
+          DAY: ${{ matrix.day }}
+          CYCLE: ${{ matrix.cycle }}
+          LEAD: ${{ matrix.lead }}
+          INIT: ${{ matrix.init }}
+        run: |
+          python scripts/sample_refs.py "$DAY" --cycle "$CYCLE" --hour "$LEAD" --download
+          python scripts/validate_regrid.py sample/*.grib2
+          python scripts/extract_grid.py sample/*mean*.15km.grib2 sample/grid.npz
+          python scripts/pack_predictors.py sample/predictors.npz sample/*mean*.15km.grib2 sample/*prob*.15km.grib2
+          python scripts/build_preliminary_sample.py sample/predictors.npz sample/grid.npz "$INIT" "$LEAD" sample/training.npz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: batch2-${{ matrix.id }}
+          path: |
+            sample/training.npz
+            sample/observations/manifest.json
+          retention-days: 14
+  combined-audit:
+    needs: sample
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: representative-sampling-plan
+          run-id: 47023740264
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: plan
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: representative-[0-9]*
+          run-id: 47023740264
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: first
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: batch2-*
+          path: second
+      - run: python scripts/audit_representative.py plan/full-plan.json first second --per-stratum 6 --output combined
+      - uses: actions/upload-artifact@v4
+        with:
+          name: combined-representative-audit
+          path: combined/
+          retention-days: 30
