@@ -1,0 +1,29 @@
+name: Historical archive and rated tornado audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/research-data-audit.yml'
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/research_archive_probe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-archive-probe
+          path: archive-probe.json
+  rated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/ncei_tornado_audit.py 2026 rated
+      - uses: actions/upload-artifact@v4
+        with:
+          name: versioned-rated-tornadoes
+          path: rated/
