@@ -1,0 +1,44 @@
+name: Hybrid training-only lead models
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/hybrid-lead-training.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy lightgbm scikit-learn
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: representative-[0-9]*
+          run-id: 47023740264
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: first
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: batch2-*
+          run-id: 47188401507
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: second
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: expanded-*
+          run-id: 46430907961
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: enriched
+      - run: python scripts/train_lead_hybrid.py --representative first second --enriched enriched --output models
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hybrid-lead-engineering-models
+          path: models/
+          retention-days: 30
