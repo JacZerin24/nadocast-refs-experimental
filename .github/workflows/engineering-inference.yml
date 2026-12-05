@@ -1,0 +1,55 @@
+name: Frozen model forecast-only inference
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/engineering-inference.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  infer:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {day: '20261203', cycle: '12', lead: 6, init: '2026-12-03T12:00:00+00:00'}
+          - {day: '20261203', cycle: '00', lead: 18, init: '2026-12-03T00:00:00+00:00'}
+          - {day: '20261202', cycle: '12', lead: 30, init: '2026-12-02T12:00:00+00:00'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gap-expanded-engineering-models
+          run-id: 47389396632
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: models
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: refs
+          channels: conda-forge
+          miniforge-version: latest
+          python-version: '3.12'
+      - shell: bash -el {0}
+        run: conda install -y -c conda-forge wgrib2 numpy scipy lightgbm matplotlib
+      - shell: bash -el {0}
+        env:
+          DAY: ${{ matrix.day }}
+          CYCLE: ${{ matrix.cycle }}
+          LEAD: ${{ matrix.lead }}
+          INIT: ${{ matrix.init }}
+        run: |
+          python scripts/sample_refs.py "$DAY" --cycle "$CYCLE" --hour "$LEAD" --download
+          python scripts/validate_regrid.py sample/*.grib2
+          python scripts/extract_grid.py sample/*mean*.15km.grib2 sample/grid.npz
+          python scripts/pack_predictors.py sample/predictors.npz sample/*mean*.15km.grib2 sample/*prob*.15km.grib2
+          python scripts/infer_engineering.py models sample/predictors.npz sample/grid.npz "$INIT" "$LEAD" results
+          python scripts/plot_engineering_comparison.py results results/maps
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engineering-inference-f${{ matrix.lead }}
+          path: results/
+          retention-days: 30
