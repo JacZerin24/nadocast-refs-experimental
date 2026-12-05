@@ -11,7 +11,8 @@
 const d=JSON.parse(document.getElementById("payload").textContent);
 const $=id=>document.getElementById(id);
 function decode(str){const b=atob(str),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Float32Array(u.buffer);}
-const lat=decode(d.lat),lon=decode(d.lon);
+const lat=decode(d.lat),lon=decode(d.lon),lixMask=d.lix_mask?decode(d.lix_mask):null;
+if(d.geography){const opt=document.createElement("option");opt.value="lix_cwa";opt.textContent="Official LIX CWA (grid centers)";$("region").append(opt);}
 for(const r of d.runs){r.values={};}
 const palette=[[24,39,57],[36,87,133],[37,156,153],[231,200,90],[242,141,82],[239,83,100]];
 function color(v,mode){let t=mode==="log"?Math.max(0,(Math.log10(Math.max(v,1e-5))+5)/5):v;t=Math.min(1,Math.max(0,t));let a=t*(palette.length-1),i=Math.min(palette.length-2,Math.floor(a)),f=a-i;return palette[i].map((c,j)=>Math.round(c+(palette[i+1][j]-c)*f));}
@@ -19,12 +20,13 @@ function bounds(region){if(d.regions[region])return d.regions[region];let a=180,
 function field(r,key){return r.values[key]||(r.values[key]=decode(r.fields[key]));}
 function fmt(x){return Number(x).toPrecision(4);}
 $("valid").textContent="Matched forecast valid hour ending "+d.valid_end+" · "+lat.length.toLocaleString()+" grid points";
-$("source").textContent="Frozen model manifest SHA-256: "+d.model_sha256+" · Source: operational NOAA REFS, regridded to nominal 15 km. Geographic windows are rectangular, not official boundaries.";
+$("source").textContent="Frozen model manifest SHA-256: "+d.model_sha256+" · Source: operational NOAA REFS, regridded to nominal 15 km. CWA statistics use the versioned NWS polygon when selected; other zoom windows are rectangular.";
 function render(){
 const h=$("haz").value,k=$("family").value+"_"+h,region=$("region").value,mode=$("scale").value,[w,e,s,n]=bounds(region);
 $("low").textContent=mode==="log"?"0.00001":"0";
 $("note").textContent=$("family").value==="pooled"?"Same fitted model for all three runs; score differences may still reflect lead-time input.":"Different fitted models by lead category: changes cannot be attributed solely to forecast evolution.";
 if(region==="lix_box")$("note").textContent+=" LIX zoom is a rectangular approximation, not the official CWA.";
+if(region==="lix_cwa")$("note").textContent+=" Only grid centers inside or on the official land CWA polygon are included in statistics.";
 $("panels").replaceChildren();
 $("probe").textContent="Select a grid point on any panel to compare its score across runs.";
 for(const r of d.runs){
@@ -35,13 +37,24 @@ const c=p.querySelector("canvas"),ctx=c.getContext("2d"),W=c.width,H=c.height,L=
 const px=v=>L+(v-w)/(e-w)*(W-L-R),py=v=>T+(n-v)/(n-s)*(H-T-B);
 ctx.fillStyle="#0c151e";ctx.fillRect(0,0,W,H);
 const sz=Math.max(2,Math.min(17,(W-L-R)*.13/(e-w)+1));
-for(let i=0;i<a.length;i++){if(lon[i]<w||lon[i]>e||lat[i]<s||lat[i]>n)continue;ctx.fillStyle="rgb("+color(a[i],mode).join(",")+")";ctx.fillRect(px(lon[i])-sz/2,py(lat[i])-sz/2,sz,sz);}
+for(let i=0;i<a.length;i++){if(lon[i]<w||lon[i]>e||lat[i]<s||lat[i]>n||(region==="lix_cwa"&&!lixMask[i]))continue;ctx.fillStyle="rgb("+color(a[i],mode).join(",")+")";ctx.fillRect(px(lon[i])-sz/2,py(lat[i])-sz/2,sz,sz);}
 ctx.strokeStyle="#a8bacb55";ctx.fillStyle="#a8bacb";ctx.font="12px system-ui";
 for(let j=0;j<=4;j++){const x=w+(e-w)*j/4,y=s+(n-s)*j/4;ctx.beginPath();ctx.moveTo(px(x),T);ctx.lineTo(px(x),H-B);ctx.stroke();ctx.beginPath();ctx.moveTo(L,py(y));ctx.lineTo(W-R,py(y));ctx.stroke();ctx.textAlign="center";ctx.fillText(x.toFixed(1),px(x),H-10);ctx.textAlign="right";ctx.fillText(y.toFixed(1),L-5,py(y)+4);}
+if(d.geography){
+ctx.save();ctx.beginPath();ctx.rect(L,T,W-L-R,H-T-B);ctx.clip();
+function drawGeom(g){
+if(g.type==="GeometryCollection"){for(const q of g.geometries)drawGeom(q);return;}
+const polygons=g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:[];
+for(const poly of polygons)for(const ring of poly){ctx.beginPath();ring.forEach(([x,y],i)=>i?ctx.lineTo(px(x),py(y)):ctx.moveTo(px(x),py(y)));ctx.closePath();ctx.stroke();}
+}
+ctx.strokeStyle="#d4e1ebaa";ctx.lineWidth=.7;for(const g of d.geography.states)drawGeom(g);
+ctx.strokeStyle="#f5d68a";ctx.lineWidth=1.8;drawGeom(d.geography.lix);
+if(region!=="domain"){ctx.font="11px system-ui";ctx.textAlign="left";for(const [name,x,y] of d.geography.cities){if(x<w||x>e||y<s||y>n)continue;ctx.fillStyle="#f0f4f7";ctx.beginPath();ctx.arc(px(x),py(y),2.3,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#101820";ctx.lineWidth=2.5;ctx.strokeText(name,px(x)+4,py(y)-4);ctx.fillText(name,px(x)+4,py(y)-4);}}
+ctx.restore();}
 ctx.strokeStyle="#fff";ctx.beginPath();ctx.arc(px(m.peak_lon),py(m.peak_lat),5,0,Math.PI*2);ctx.stroke();
 p.querySelectorAll("strong").forEach((el,i)=>el.textContent=fmt([m.max,m.p99,m.mean][i]));
 p.querySelector(".detail").textContent="Peak: "+m.peak_lat.toFixed(2)+"°, "+m.peak_lon.toFixed(2)+"° · "+m.cells.toLocaleString()+" cells";
-c.addEventListener("click",ev=>{const rect=c.getBoundingClientRect(),x=(ev.clientX-rect.left)*W/rect.width,y=(ev.clientY-rect.top)*H/rect.height;let nearest=-1,dist=Infinity;for(let i=0;i<lat.length;i++){if(lon[i]<w||lon[i]>e||lat[i]<s||lat[i]>n)continue;const q=(px(lon[i])-x)**2+(py(lat[i])-y)**2;if(q<dist){dist=q;nearest=i;}}if(nearest>=0)$("probe").textContent="Grid point "+lat[nearest].toFixed(2)+"°, "+lon[nearest].toFixed(2)+"° | "+d.runs.map(q=>"F"+q.lead+": "+fmt(field(q,k)[nearest])).join(" · ");});
+c.addEventListener("click",ev=>{const rect=c.getBoundingClientRect(),x=(ev.clientX-rect.left)*W/rect.width,y=(ev.clientY-rect.top)*H/rect.height;let nearest=-1,dist=Infinity;for(let i=0;i<lat.length;i++){if(lon[i]<w||lon[i]>e||lat[i]<s||lat[i]>n||(region==="lix_cwa"&&!lixMask[i]))continue;const q=(px(lon[i])-x)**2+(py(lat[i])-y)**2;if(q<dist){dist=q;nearest=i;}}if(nearest>=0)$("probe").textContent="Grid point "+lat[nearest].toFixed(2)+"°, "+lon[nearest].toFixed(2)+"° | "+d.runs.map(q=>"F"+q.lead+": "+fmt(field(q,k)[nearest])).join(" · ");});
 $("panels").append(p);
 }}
 for(const id of ["haz","family","region","scale"])$(id).addEventListener("change",render);
