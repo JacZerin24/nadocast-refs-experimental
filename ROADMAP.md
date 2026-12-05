@@ -4,7 +4,7 @@ Use the [evidence ledger](SCIENTIFIC_VALIDATION.md) and [artifact inventory](PRO
 
 | Order | Objective | Evidence required to advance |
 |---|---|---|
-| 1 | Preserve source data, model bundles, metrics and maps | Retrieve the two December 10 ZIPs first. Verify exact bytes against the pinned digests and perform a read-back from an approved durable destination. Schedule remaining copies by first expiry. |
+| 1 | Preserve source data, model bundles, metrics and maps | Early results and maps have verified read-back copies. Preserve the remaining essential inputs, outputs and manifests by first expiry. Verify exact bytes against pinned digests and demonstrate independent read-back from durable private storage. |
 | 2 | Establish historical coverage | Inventory paired mean/probability files by REFS version, initialization, lead and season. Distinguish missing files from failed listings. Quantify usable overlap with observation revisions before scaling acquisition. |
 | 3 | Freeze representative partitions | Define a report-independent sampling frame, record inclusion probabilities, group overlapping cycles and storm episodes, and pre-register disjoint buffered development, calibration and untouched verification dates. Count independent positive episodes per hazard. |
 | 4 | Finalize labels | Reconcile time zones, revisions, duplicates, paths, unknown ratings, magnitude and coverage masks. Audit EF2+ against rated events. Certify negative windows before evaluating forecasts. |
