@@ -1,0 +1,54 @@
+name: Paired upstream feature ablation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/upstream-ablation.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        fold: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy lightgbm scikit-learn
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: representative-[0-9]*
+          run-id: 47023740264
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: first
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: batch2-*
+          run-id: 47188401507
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: second
+      - uses: actions/download-artifact@v4
+        with:
+          name: preserved-enriched-50
+          run-id: 47389396632
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: enriched/original
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lead-gap-[0-9]*
+          run-id: 47389396632
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: enriched/new
+      - run: python scripts/ablate_upstream.py --representative first second --enriched enriched --fold ${{ matrix.fold }} --output results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upstream-ablation-fold-${{ matrix.fold }}
+          path: results/
+          retention-days: 30
