@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REFS engineering trends</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui;background:#101820;color:#e4ebf1}body{margin:0 auto;max-width:1500px;padding:22px}h1{font-size:26px;margin:0 0 8px}p{line-height:1.5;color:#b5c7d4}.warn{border-left:4px solid #d9a350;padding:10px 14px;background:#28231d;color:#f4d59f}header{margin-bottom:18px}.controls{display:flex;flex-wrap:wrap;gap:14px;padding:12px 0}label{display:grid;gap:4px;color:#b5c7d4;font-size:13px}select{background:#1e2e3b;color:#f0f4f7;border:1px solid #526879;border-radius:5px;padding:8px;font:inherit}.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.panel{background:#18232e;border:1px solid #334655;border-radius:8px;padding:12px;min-width:0}h2{font-size:17px;margin:0 0 4px}.sub{font-size:12px;color:#acbfcc}canvas{display:block;width:100%;height:auto;background:#0c151e;margin:9px 0;border-radius:3px;cursor:crosshair}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:12px;color:#b9cbd6}.stats strong{display:block;font-size:19px;color:#f1f6fa}.detail{font-size:12px;margin:10px 0 0;color:#b5c7d4}.legend{display:flex;gap:9px;align-items:center;font-size:12px;margin:8px 0 16px}.bar{height:12px;flex:1;max-width:320px;background:linear-gradient(90deg,#182739,#245785,#259c99,#e7c85a,#f28d52,#ef5364)}footer{font-size:12px;color:#a1b4c2;padding-top:20px;overflow-wrap:anywhere}@media(max-width:780px){.panels{grid-template-columns:1fr}.panel{max-width:650px}}
+</style></head><body><header><h1>REFS · experimental severe weather score trends</h1><p id="valid"></p><div class="warn">UNCALIBRATED ENGINEERING SCORES — NOT OPERATIONAL FORECASTS OR PROBABILITIES. Do not use for warning or protective-action decisions.</div></header>
+<div class="controls"><label>Hazard<select id="haz"><option value="tor">Tornado</option><option value="hail">Hail</option><option value="sig_hail">Significant hail</option><option value="wind">Wind</option><option value="sig_wind">Significant wind</option></select></label><label>Model family<select id="family"><option value="pooled">Pooled (same model across leads)</option><option value="specific">Lead-specific (different fitted models)</option></select></label><label>Geographic extent<select id="region"><option value="domain">Full REFS grid</option><option value="gulf">Central Gulf Coast</option><option value="lix_box">Approximate LIX geographic box</option></select></label><label>Color scale<select id="scale"><option value="linear">Linear 0–1</option><option value="log">Logarithmic 0.00001–1</option></select></label></div>
+<div class="legend"><span id="low">0</span><div class="bar"></div><span>1</span><span>Classifier score (not probability)</span></div><div id="note" class="sub"></div><div class="panels" id="panels"></div><p id="probe">Select a grid point on any panel to compare its score across runs.</p><footer id="source"></footer>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const d=JSON.parse(document.getElementById("payload").textContent);
+const $=id=>document.getElementById(id);
+function decode(str){const b=atob(str),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Float32Array(u.buffer);}
+const lat=decode(d.lat),lon=decode(d.lon);
+for(const r of d.runs){r.values={};}
+const palette=[[24,39,57],[36,87,133],[37,156,153],[231,200,90],[242,141,82],[239,83,100]];
+function color(v,mode){let t=mode==="log"?Math.max(0,(Math.log10(Math.max(v,1e-5))+5)/5):v;t=Math.min(1,Math.max(0,t));let a=t*(palette.length-1),i=Math.min(palette.length-2,Math.floor(a)),f=a-i;return palette[i].map((c,j)=>Math.round(c+(palette[i+1][j]-c)*f));}
+function bounds(region){if(d.regions[region])return d.regions[region];let a=180,b=-180,c=90,e=-90;for(let i=0;i<lat.length;i++){a=Math.min(a,lon[i]);b=Math.max(b,lon[i]);c=Math.min(c,lat[i]);e=Math.max(e,lat[i]);}return [a,b,c,e];}
+function field(r,key){return r.values[key]||(r.values[key]=decode(r.fields[key]));}
+function fmt(x){return Number(x).toPrecision(4);}
+$("valid").textContent="Matched forecast valid hour ending "+d.valid_end+" · "+lat.length.toLocaleString()+" grid points";
+$("source").textContent="Frozen model manifest SHA-256: "+d.model_sha256+" · Source: operational NOAA REFS, regridded to nominal 15 km. Geographic windows are rectangular, not official boundaries.";
+function render(){
+const h=$("haz").value,k=$("family").value+"_"+h,region=$("region").value,mode=$("scale").value,[w,e,s,n]=bounds(region);
+$("low").textContent=mode==="log"?"0.00001":"0";
+$("note").textContent=$("family").value==="pooled"?"Same fitted model for all three runs; score differences may still reflect lead-time input.":"Different fitted models by lead category: changes cannot be attributed solely to forecast evolution.";
+if(region==="lix_box")$("note").textContent+=" LIX zoom is a rectangular approximation, not the official CWA.";
+$("panels").replaceChildren();
+$("probe").textContent="Select a grid point on any panel to compare its score across runs.";
+for(const r of d.runs){
+const a=field(r,k),m=r.metrics[k][region],p=document.createElement("section");p.className="panel";
+p.innerHTML='<h2>F'+String(r.lead).padStart(2,"0")+'</h2><div class="sub"></div><canvas width="600" height="380" aria-label="Geographic grid of classifier scores"></canvas><div class="stats"><div>Maximum<strong></strong></div><div>99th percentile<strong></strong></div><div>Mean<strong></strong></div></div><p class="detail"></p>';
+p.querySelector(".sub").textContent="Initialized "+r.init;
+const c=p.querySelector("canvas"),ctx=c.getContext("2d"),W=c.width,H=c.height,L=40,R=12,T=12,B=30;
+const px=v=>L+(v-w)/(e-w)*(W-L-R),py=v=>T+(n-v)/(n-s)*(H-T-B);
+ctx.fillStyle="#0c151e";ctx.fillRect(0,0,W,H);
+const sz=Math.max(2,Math.min(17,(W-L-R)*.13/(e-w)+1));
+for(let i=0;i<a.length;i++){if(lon[i]<w||lon[i]>e||lat[i]<s||lat[i]>n)continue;ctx.fillStyle="rgb("+color(a[i],mode).join(",")+")";ctx.fillRect(px(lon[i])-sz/2,py(lat[i])-sz/2,sz,sz);}
+ctx.strokeStyle="#a8bacb55";ctx.fillStyle="#a8bacb";ctx.font="12px system-ui";
+for(let j=0;j<=4;j++){const x=w+(e-w)*j/4,y=s+(n-s)*j/4;ctx.beginPath();ctx.moveTo(px(x),T);ctx.lineTo(px(x),H-B);ctx.stroke();ctx.beginPath();ctx.moveTo(L,py(y));ctx.lineTo(W-R,py(y));ctx.stroke();ctx.textAlign="center";ctx.fillText(x.toFixed(1),px(x),H-10);ctx.textAlign="right";ctx.fillText(y.toFixed(1),L-5,py(y)+4);}
+ctx.strokeStyle="#fff";ctx.beginPath();ctx.arc(px(m.peak_lon),py(m.peak_lat),5,0,Math.PI*2);ctx.stroke();
+p.querySelectorAll("strong").forEach((el,i)=>el.textContent=fmt([m.max,m.p99,m.mean][i]));
+p.querySelector(".detail").textContent="Peak: "+m.peak_lat.toFixed(2)+"°, "+m.peak_lon.toFixed(2)+"° · "+m.cells.toLocaleString()+" cells";
+c.addEventListener("click",ev=>{const rect=c.getBoundingClientRect(),x=(ev.clientX-rect.left)*W/rect.width,y=(ev.clientY-rect.top)*H/rect.height;let nearest=-1,dist=Infinity;for(let i=0;i<lat.length;i++){if(lon[i]<w||lon[i]>e||lat[i]<s||lat[i]>n)continue;const q=(px(lon[i])-x)**2+(py(lat[i])-y)**2;if(q<dist){dist=q;nearest=i;}}if(nearest>=0)$("probe").textContent="Grid point "+lat[nearest].toFixed(2)+"°, "+lon[nearest].toFixed(2)+"° | "+d.runs.map(q=>"F"+q.lead+": "+fmt(field(q,k)[nearest])).join(" · ");});
+$("panels").append(p);
+}}
+for(const id of ["haz","family","region","scale"])$(id).addEventListener("change",render);
+render();
+</script></body></html>
