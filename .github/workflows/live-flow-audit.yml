@@ -1,0 +1,37 @@
+name: Real REFS upstream and temporal feature audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/live-flow-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: refs
+          channels: conda-forge
+          miniforge-version: latest
+          python-version: '3.12'
+      - shell: bash -el {0}
+        run: conda install -y -c conda-forge wgrib2 numpy scipy
+      - shell: bash -el {0}
+        run: |
+          for H in 3 5 6; do
+            DIR=$(printf 'sample/f%02d' "$H")
+            python scripts/sample_refs.py 20261203 --cycle 12 --hour "$H" --download --output "$DIR"
+            python scripts/validate_regrid.py "$DIR"/*.grib2
+            python scripts/extract_grid.py "$DIR"/*mean*.15km.grib2 "$DIR/grid.npz"
+            python scripts/pack_predictors.py "$DIR/predictors.npz" "$DIR"/*mean*.15km.grib2 "$DIR"/*prob*.15km.grib2
+          done
+          python scripts/audit_flow_live.py sample 2026-12-03T12:00:00+00:00 6 results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-refs-flow-feature-audit
+          path: results/
+          retention-days: 30
