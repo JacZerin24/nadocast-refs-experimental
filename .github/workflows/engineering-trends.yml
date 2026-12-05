@@ -1,0 +1,42 @@
+name: Matched valid-hour engineering trend viewer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/engineering-trends.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: engineering-inference-f*
+          run-id: 47467580203
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: inference
+      - run: python scripts/build_trend_viewer.py inference viewer-output
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re,json
+          html=Path("viewer-output/index.html").read_text()
+          payload=json.loads(re.search(r'<script id="payload" type="application/json">(.*?)</script>',html,re.S)[1])
+          assert len(payload["runs"])==3
+          assert all(len(r["fields"])==10 for r in payload["runs"])
+          Path("viewer-check.js").write_text(re.findall(r'<script>(.*?)</script>',html,re.S)[0])
+          PY
+          node --check viewer-check.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-engineering-trend-viewer
+          path: viewer-output/
+          retention-days: 30
