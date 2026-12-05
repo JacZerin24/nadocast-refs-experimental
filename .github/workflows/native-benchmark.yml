@@ -1,0 +1,55 @@
+name: Matched development native REFS benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/native-benchmark.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy scikit-learn
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: representative-[0-9]*
+          run-id: 47023740264
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: first
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: batch2-*
+          run-id: 47188401507
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: second
+      - uses: actions/download-artifact@v4
+        with:
+          name: preserved-enriched-50
+          run-id: 47389396632
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: enriched/original
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lead-gap-[0-9]*
+          run-id: 47389396632
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: enriched/new
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: upstream-ablation-fold-*
+          run-id: 47474312002
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: reports
+      - run: python scripts/benchmark_native.py --representative first second --enriched enriched --reports reports --output results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matched-native-benchmark
+          path: results/
+          retention-days: 30
