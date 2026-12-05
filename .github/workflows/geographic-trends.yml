@@ -1,0 +1,42 @@
+name: Official boundary trend viewer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/geographic-trends.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy pyshp pyproj 'shapely>=2.1,<3'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: engineering-inference-f*
+          run-id: 47467580203
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: inference
+      - run: python scripts/build_trend_viewer.py inference viewer-output --geography
+      - run: |
+          python - <<'PY'
+          import re,json
+          from pathlib import Path
+          html=Path("viewer-output/index.html").read_text()
+          d=json.loads(re.search(r'<script id="payload" type="application/json">(.*?)</script>',html,re.S)[1])
+          assert len(d["runs"])==3 and "lix_cwa" in d["regions"] and d["lix_mask"]
+          assert all("lix_cwa" in m for r in d["runs"] for m in r["metrics"].values())
+          Path("viewer-check.js").write_text(re.findall(r'<script>(.*?)</script>',html,re.S)[0])
+          PY
+          node --check viewer-check.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-boundary-engineering-viewer
+          path: viewer-output/
+          retention-days: 30
