@@ -1,0 +1,23 @@
+{
+  "repository": "JacZerin24/nadocast-refs-experimental",
+  "artifacts": [
+    {
+      "id": 15670576316,
+      "name": "expanded-engineering-results",
+      "size_in_bytes": 12520518,
+      "digest": "sha256:01ab2740919485fa474117f249547e259d877937839197a58e7c8b26f20c9c5c",
+      "expires_at": "2026-12-10T00:19:01Z",
+      "run_id": 47001933943,
+      "head_sha": "9fd5c5c3bf030dd55ac449a805c46024293d7fa5"
+    },
+    {
+      "id": 15670701277,
+      "name": "engineering-score-maps",
+      "size_in_bytes": 6182740,
+      "digest": "sha256:43b0f3d65bb22943da0af61a35223150febdbc7aa6bc8da7638e044aa365fe1f",
+      "expires_at": "2026-12-10T00:19:28Z",
+      "run_id": 47002273942,
+      "head_sha": "ae5bbf824d0a47ec51d0c871f7ebe5ac5095b898"
+    }
+  ]
+}
