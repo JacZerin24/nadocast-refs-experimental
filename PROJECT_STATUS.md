@@ -1,4 +1,4 @@
-# Project status · 2026-12-05 UTC
+# Project status · 2026-12-06 UTC
 
 The audited checkout and remote main both resolved to `5667ccb6a8047746f5723c94e0eb6bd4e4d7e153`. REFS data processing, exploratory LightGBM training, frozen-model inference and private map diagnostics have run. Finalized labels, adequate independent calibration episodes, a blind verification set and durable restoration of the research archive remain open. See [scientific findings](SCIENTIFIC_VALIDATION.md) and [development priorities](ROADMAP.md).
 
@@ -8,7 +8,7 @@ Counts refer to live artifacts in the December 5 inventory. Times are the first 
 
 | Source run | Live | First expiry UTC | Contents and retrieval identifiers |
 |---|---:|---|---|
-| [Original enriched pilot](https://github.com/JacZerin24/nadocast-refs-experimental/actions/runs/46430907961) | — | Dec 7 13:46 | All 50 enriched inputs were recopied in the lead-gap run below. Their original ZIP bytes have not been compared. |
+| [Original enriched pilot](https://github.com/JacZerin24/nadocast-refs-experimental/actions/runs/46430907961) | 50 | Dec 7 13:46:07 | The successful lead-gap preserve job logs show all 50 downloaded. The repack is still on Actions; original ZIP bytes have not been compared. |
 | [Expanded training](https://github.com/JacZerin24/nadocast-refs-experimental/actions/runs/47001933943) | 1 | Dec 10 00:19:01 | expanded-engineering-results 15670576316 |
 | [Engineering maps](https://github.com/JacZerin24/nadocast-refs-experimental/actions/runs/47002273942) | 1 | Dec 10 00:19:28 | engineering-score-maps 15670701277 |
 | [Representative pilot](https://github.com/JacZerin24/nadocast-refs-experimental/actions/runs/47023740264) | 28 | Dec 17 03:02:37 | representative-sampling-plan 15680247125 and first 27 samples |
@@ -28,4 +28,6 @@ The [pinned inventory](config/early-output-archives.json) records the two archiv
 
 **Representative archive, first half restored on December 5 UTC.** The first 27 representative sample ZIPs, fixed sampling plan, and both audits were saved in the owner's private storage. All 30 original GitHub ZIPs and the embedded provenance manifest were checked after an independent read-back. Bundle: `nadocast-refs-representative-batch1-47023740264.zip`, 256,537,920 bytes, SHA-256 `ecf0aa9268db8dbd79391d1aa6254df6695f3503f5e9d710107067668d69a032`.
 
-**Next: preserve the remaining 27 representative sample ZIPs from run 47188401507 before December 17 at 19:49 UTC**, then safeguard essential January artifacts. Then audit historical paired-file coverage and count independent storm episodes using pinned observation data before calibration or verification.
+**Representative archive, second half restored on December 6 UTC.** All 27 remaining sample ZIPs from run 47188401507 were saved in the owner's private storage. An independent read-back matched the outer ZIP byte for byte and each original member against GitHub's SHA-256. Bundle: `nadocast-refs-representative-batch2-47188401507.zip`, 252,401,835 bytes, SHA-256 `b62ca0ade1f6d09391a7a7900d5a848c363d6c51596f5d17db5ccbe89b774c38`. Together, the two independently restored bundles cover 54 samples, the fixed sampling plan, and both audits. Each manifest records the original IDs, digests, sizes, run, commit and expiry.
+
+**Next: safeguard the enriched pilot and January artifacts.** Restore and verify the 50-input repack and check contents against the original inventory before the first original expires on December 7 at 13:46 UTC. Resolve any missing or changed payloads while the originals are available. Then preserve the frozen models, benchmark and other essential artifacts before auditing paired-file coverage and independent storm episodes.
