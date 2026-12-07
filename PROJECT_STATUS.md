@@ -1,6 +1,6 @@
 # Project status · 2026-12-06 UTC
 
-The audited checkout and remote main both resolved to `5667ccb6a8047746f5723c94e0eb6bd4e4d7e153`. REFS data processing, exploratory LightGBM training, frozen-model inference and private map diagnostics have run. Finalized labels, adequate independent calibration episodes, a blind verification set and durable restoration of the research archive remain open. See [scientific findings](SCIENTIFIC_VALIDATION.md) and [development priorities](ROADMAP.md).
+The initial project audit used commit `5667ccb6a8047746f5723c94e0eb6bd4e4d7e153`. REFS data processing, exploratory LightGBM training, frozen-model inference and private map diagnostics have run. Finalized labels, adequate independent calibration episodes, a blind verification set and durable restoration of the research archive remain open. See [scientific findings](SCIENTIFIC_VALIDATION.md) and [development priorities](ROADMAP.md).
 
 ## Artifact inventory
 
@@ -8,7 +8,7 @@ Counts refer to live artifacts in the December 5 inventory. Times are the first 
 
 | Source run | Live | First expiry UTC | Contents and retrieval identifiers |
 |---|---:|---|---|
-| [Original enriched pilot](https://github.com/JacZerin24/nadocast-refs-experimental/actions/runs/46430907961) | 50 | Dec 7 13:46:07 | The successful lead-gap preserve job logs show all 50 downloaded. The repack is still on Actions; original ZIP bytes have not been compared. |
+| [Original enriched pilot](https://github.com/JacZerin24/nadocast-refs-experimental/actions/runs/46430907961) | 50 | Dec 7 13:46:07 | All 50 originals were available for payload comparison on December 6. Their scientific contents were independently restored from the archived repack described below. |
 | [Expanded training](https://github.com/JacZerin24/nadocast-refs-experimental/actions/runs/47001933943) | 1 | Dec 10 00:19:01 | expanded-engineering-results 15670576316 |
 | [Engineering maps](https://github.com/JacZerin24/nadocast-refs-experimental/actions/runs/47002273942) | 1 | Dec 10 00:19:28 | engineering-score-maps 15670701277 |
 | [Representative pilot](https://github.com/JacZerin24/nadocast-refs-experimental/actions/runs/47023740264) | 28 | Dec 17 03:02:37 | representative-sampling-plan 15680247125 and first 27 samples |
@@ -30,4 +30,6 @@ The [pinned inventory](config/early-output-archives.json) records the two archiv
 
 **Representative archive, second half restored on December 6 UTC.** All 27 remaining sample ZIPs from run 47188401507 were saved in the owner's private storage. An independent read-back matched the outer ZIP byte for byte and each original member against GitHub's SHA-256. Bundle: `nadocast-refs-representative-batch2-47188401507.zip`, 252,401,835 bytes, SHA-256 `b62ca0ade1f6d09391a7a7900d5a848c363d6c51596f5d17db5ccbe89b774c38`. Together, the two independently restored bundles cover 54 samples, the fixed sampling plan, and both audits. Each manifest records the original IDs, digests, sizes, run, commit and expiry.
 
-**Next: safeguard the enriched pilot and January artifacts.** Restore and verify the 50-input repack and check contents against the original inventory before the first original expires on December 7 at 13:46 UTC. Resolve any missing or changed payloads while the originals are available. Then preserve the frozen models, benchmark and other essential artifacts before auditing paired-file coverage and independent storm episodes.
+**Enriched pilot archive restored on December 6 UTC.** The owner's private file `nadocast-refs-preserved-enriched-50-47389396632.zip` (491,477,256 bytes, SHA-256 `6e1533422ce943360bf2c20dea36766c400787c9324b90fa3ad667392f3a868d`) is byte-identical to the [Actions repack](https://github.com/JacZerin24/nadocast-refs-experimental/actions/runs/47389396632/artifacts/15867224918). Verified original ZIP sizes and GitHub digests for cases expanded-0 through expanded-49, then independently restored the repack and matched all 100 uncompressed payloads (50 training NPZ files and 50 observation manifests) by size and SHA-256. The repack is not a collection of the original ZIP containers. The private companion `nadocast-refs-enriched-pilot-verification.json` records original artifact IDs, source revisions, expirations and per-file hashes (SHA-256 `bcb656beef77ac1512752bc214196a8aa02bb362f697757d645a6b43ad05ca8a`). This verifies recovery, not the scientific validity of the pilot labels or scores.
+
+**Next: preserve the January evidence.** Prioritize the frozen model bundle, lead-gap plan, ablation and matched benchmark metrics, and matched-hour inference outputs. Then safeguard remaining essential inputs and audit paired-file coverage and independent storm episodes.
