@@ -1,0 +1,859 @@
+{
+  "schema_version": 1,
+  "scope": "Pair listing only; not GRIB readability, label coverage, or episode support.",
+  "source_run_id": 47023740264,
+  "source_artifact_id": 15680247125,
+  "sampling_plan_zip_sha256": "574ed4bc888e70645ce3ae98cafc02016fd5a5d16ffccd7912545ab0da32cd73",
+  "inventory_sha256": "1ca9645f439351f2e96f8943a8ffa84f63ae8bb333a2f0d5569a66441eb8d8ed",
+  "initialization_date_range_inclusive": [
+    "2026-08-12",
+    "2026-11-28"
+  ],
+  "cutover_reference_utc": "2026-11-03T12:00:00+00:00",
+  "cutover_scope": "NWS implementation reference, not per-file model version evidence",
+  "issue_date_count": 109,
+  "nominal_cycle_count": 436,
+  "f01_f36_sampling_frame": {
+    "listed": 14160,
+    "expected": 14248,
+    "missing": 88
+  },
+  "by_initialization_era_and_lead": [
+    {
+      "era": "pre_cutover",
+      "lead_bin": "F01–F12",
+      "listed": 3960,
+      "expected": 4008
+    },
+    {
+      "era": "pre_cutover",
+      "lead_bin": "F13–F24",
+      "listed": 3960,
+      "expected": 4008
+    },
+    {
+      "era": "pre_cutover",
+      "lead_bin": "F25–F36",
+      "listed": 3960,
+      "expected": 4008
+    },
+    {
+      "era": "pre_cutover",
+      "lead_bin": "F37–F48",
+      "listed": 3960,
+      "expected": 4008
+    },
+    {
+      "era": "pre_cutover",
+      "lead_bin": "F49–F60",
+      "listed": 3960,
+      "expected": 4008
+    },
+    {
+      "era": "production_date_onward",
+      "lead_bin": "F01–F12",
+      "listed": 1224,
+      "expected": 1224
+    },
+    {
+      "era": "production_date_onward",
+      "lead_bin": "F13–F24",
+      "listed": 1224,
+      "expected": 1224
+    },
+    {
+      "era": "production_date_onward",
+      "lead_bin": "F25–F36",
+      "listed": 1224,
+      "expected": 1224
+    },
+    {
+      "era": "production_date_onward",
+      "lead_bin": "F37–F48",
+      "listed": 1224,
+      "expected": 1224
+    },
+    {
+      "era": "production_date_onward",
+      "lead_bin": "F49–F60",
+      "listed": 1224,
+      "expected": 1224
+    }
+  ],
+  "by_initialization_era_cycle_and_lead": [
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "00",
+      "lead_bin": "F01–F12",
+      "listed": 996,
+      "expected": 1008
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "00",
+      "lead_bin": "F13–F24",
+      "listed": 996,
+      "expected": 1008
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "00",
+      "lead_bin": "F25–F36",
+      "listed": 996,
+      "expected": 1008
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "00",
+      "lead_bin": "F37–F48",
+      "listed": 996,
+      "expected": 1008
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "00",
+      "lead_bin": "F49–F60",
+      "listed": 996,
+      "expected": 1008
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "06",
+      "lead_bin": "F01–F12",
+      "listed": 996,
+      "expected": 1008
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "06",
+      "lead_bin": "F13–F24",
+      "listed": 996,
+      "expected": 1008
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "06",
+      "lead_bin": "F25–F36",
+      "listed": 996,
+      "expected": 1008
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "06",
+      "lead_bin": "F37–F48",
+      "listed": 996,
+      "expected": 1008
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "06",
+      "lead_bin": "F49–F60",
+      "listed": 996,
+      "expected": 1008
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "12",
+      "lead_bin": "F01–F12",
+      "listed": 984,
+      "expected": 996
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "12",
+      "lead_bin": "F13–F24",
+      "listed": 984,
+      "expected": 996
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "12",
+      "lead_bin": "F25–F36",
+      "listed": 984,
+      "expected": 996
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "12",
+      "lead_bin": "F37–F48",
+      "listed": 984,
+      "expected": 996
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "12",
+      "lead_bin": "F49–F60",
+      "listed": 984,
+      "expected": 996
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "18",
+      "lead_bin": "F01–F12",
+      "listed": 984,
+      "expected": 996
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "18",
+      "lead_bin": "F13–F24",
+      "listed": 984,
+      "expected": 996
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "18",
+      "lead_bin": "F25–F36",
+      "listed": 984,
+      "expected": 996
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "18",
+      "lead_bin": "F37–F48",
+      "listed": 984,
+      "expected": 996
+    },
+    {
+      "era": "pre_cutover",
+      "cycle_utc": "18",
+      "lead_bin": "F49–F60",
+      "listed": 984,
+      "expected": 996
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "00",
+      "lead_bin": "F01–F12",
+      "listed": 300,
+      "expected": 300
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "00",
+      "lead_bin": "F13–F24",
+      "listed": 300,
+      "expected": 300
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "00",
+      "lead_bin": "F25–F36",
+      "listed": 300,
+      "expected": 300
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "00",
+      "lead_bin": "F37–F48",
+      "listed": 300,
+      "expected": 300
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "00",
+      "lead_bin": "F49–F60",
+      "listed": 300,
+      "expected": 300
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "06",
+      "lead_bin": "F01–F12",
+      "listed": 300,
+      "expected": 300
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "06",
+      "lead_bin": "F13–F24",
+      "listed": 300,
+      "expected": 300
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "06",
+      "lead_bin": "F25–F36",
+      "listed": 300,
+      "expected": 300
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "06",
+      "lead_bin": "F37–F48",
+      "listed": 300,
+      "expected": 300
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "06",
+      "lead_bin": "F49–F60",
+      "listed": 300,
+      "expected": 300
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "12",
+      "lead_bin": "F01–F12",
+      "listed": 312,
+      "expected": 312
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "12",
+      "lead_bin": "F13–F24",
+      "listed": 312,
+      "expected": 312
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "12",
+      "lead_bin": "F25–F36",
+      "listed": 312,
+      "expected": 312
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "12",
+      "lead_bin": "F37–F48",
+      "listed": 312,
+      "expected": 312
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "12",
+      "lead_bin": "F49–F60",
+      "listed": 312,
+      "expected": 312
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "18",
+      "lead_bin": "F01–F12",
+      "listed": 312,
+      "expected": 312
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "18",
+      "lead_bin": "F13–F24",
+      "listed": 312,
+      "expected": 312
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "18",
+      "lead_bin": "F25–F36",
+      "listed": 312,
+      "expected": 312
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "18",
+      "lead_bin": "F37–F48",
+      "listed": 312,
+      "expected": 312
+    },
+    {
+      "era": "production_date_onward",
+      "cycle_utc": "18",
+      "lead_bin": "F49–F60",
+      "listed": 312,
+      "expected": 312
+    }
+  ],
+  "by_valid_date_partition_initialization_era_and_lead": [
+    {
+      "partition": "calibration",
+      "era": "pre_cutover",
+      "lead_bin": "F01–F12",
+      "listed": 1248,
+      "expected": 1248
+    },
+    {
+      "partition": "calibration",
+      "era": "pre_cutover",
+      "lead_bin": "F13–F24",
+      "listed": 1248,
+      "expected": 1248
+    },
+    {
+      "partition": "calibration",
+      "era": "pre_cutover",
+      "lead_bin": "F25–F36",
+      "listed": 1248,
+      "expected": 1248
+    },
+    {
+      "partition": "calibration",
+      "era": "pre_cutover",
+      "lead_bin": "F37–F48",
+      "listed": 1248,
+      "expected": 1248
+    },
+    {
+      "partition": "calibration",
+      "era": "pre_cutover",
+      "lead_bin": "F49–F60",
+      "listed": 1248,
+      "expected": 1248
+    },
+    {
+      "partition": "outside",
+      "era": "pre_cutover",
+      "lead_bin": "F01–F12",
+      "listed": 432,
+      "expected": 472
+    },
+    {
+      "partition": "outside",
+      "era": "pre_cutover",
+      "lead_bin": "F13–F24",
+      "listed": 432,
+      "expected": 448
+    },
+    {
+      "partition": "outside",
+      "era": "pre_cutover",
+      "lead_bin": "F25–F36",
+      "listed": 432,
+      "expected": 432
+    },
+    {
+      "partition": "outside",
+      "era": "pre_cutover",
+      "lead_bin": "F37–F48",
+      "listed": 432,
+      "expected": 432
+    },
+    {
+      "partition": "outside",
+      "era": "pre_cutover",
+      "lead_bin": "F49–F60",
+      "listed": 432,
+      "expected": 432
+    },
+    {
+      "partition": "outside",
+      "era": "production_date_onward",
+      "lead_bin": "F01–F12",
+      "listed": 8,
+      "expected": 8
+    },
+    {
+      "partition": "outside",
+      "era": "production_date_onward",
+      "lead_bin": "F13–F24",
+      "listed": 32,
+      "expected": 32
+    },
+    {
+      "partition": "outside",
+      "era": "production_date_onward",
+      "lead_bin": "F25–F36",
+      "listed": 56,
+      "expected": 56
+    },
+    {
+      "partition": "outside",
+      "era": "production_date_onward",
+      "lead_bin": "F37–F48",
+      "listed": 80,
+      "expected": 80
+    },
+    {
+      "partition": "outside",
+      "era": "production_date_onward",
+      "lead_bin": "F49–F60",
+      "listed": 104,
+      "expected": 104
+    },
+    {
+      "partition": "train",
+      "era": "pre_cutover",
+      "lead_bin": "F01–F12",
+      "listed": 2248,
+      "expected": 2256
+    },
+    {
+      "partition": "train",
+      "era": "pre_cutover",
+      "lead_bin": "F13–F24",
+      "listed": 2224,
+      "expected": 2256
+    },
+    {
+      "partition": "train",
+      "era": "pre_cutover",
+      "lead_bin": "F25–F36",
+      "listed": 2200,
+      "expected": 2248
+    },
+    {
+      "partition": "train",
+      "era": "pre_cutover",
+      "lead_bin": "F37–F48",
+      "listed": 2176,
+      "expected": 2224
+    },
+    {
+      "partition": "train",
+      "era": "pre_cutover",
+      "lead_bin": "F49–F60",
+      "listed": 2152,
+      "expected": 2200
+    },
+    {
+      "partition": "verification",
+      "era": "pre_cutover",
+      "lead_bin": "F01–F12",
+      "listed": 32,
+      "expected": 32
+    },
+    {
+      "partition": "verification",
+      "era": "pre_cutover",
+      "lead_bin": "F13–F24",
+      "listed": 56,
+      "expected": 56
+    },
+    {
+      "partition": "verification",
+      "era": "pre_cutover",
+      "lead_bin": "F25–F36",
+      "listed": 80,
+      "expected": 80
+    },
+    {
+      "partition": "verification",
+      "era": "pre_cutover",
+      "lead_bin": "F37–F48",
+      "listed": 104,
+      "expected": 104
+    },
+    {
+      "partition": "verification",
+      "era": "pre_cutover",
+      "lead_bin": "F49–F60",
+      "listed": 128,
+      "expected": 128
+    },
+    {
+      "partition": "verification",
+      "era": "production_date_onward",
+      "lead_bin": "F01–F12",
+      "listed": 1216,
+      "expected": 1216
+    },
+    {
+      "partition": "verification",
+      "era": "production_date_onward",
+      "lead_bin": "F13–F24",
+      "listed": 1192,
+      "expected": 1192
+    },
+    {
+      "partition": "verification",
+      "era": "production_date_onward",
+      "lead_bin": "F25–F36",
+      "listed": 1168,
+      "expected": 1168
+    },
+    {
+      "partition": "verification",
+      "era": "production_date_onward",
+      "lead_bin": "F37–F48",
+      "listed": 1144,
+      "expected": 1144
+    },
+    {
+      "partition": "verification",
+      "era": "production_date_onward",
+      "lead_bin": "F49–F60",
+      "listed": 1120,
+      "expected": 1120
+    }
+  ],
+  "cycles_with_gaps": [
+    {
+      "init": "2026-08-12T00:00:00+00:00",
+      "missing_leads": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ]
+    },
+    {
+      "init": "2026-08-12T06:00:00+00:00",
+      "missing_leads": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ]
+    },
+    {
+      "init": "2026-08-12T12:00:00+00:00",
+      "missing_leads": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ]
+    },
+    {
+      "init": "2026-08-12T18:00:00+00:00",
+      "missing_leads": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ]
+    }
+  ],
+  "full_plan_verification_samples_with_pre_cutover_initialization": [
+    {
+      "id": 200,
+      "init": "2026-11-03T06:00:00+00:00",
+      "end": "2026-11-03T10:00:00+00:00",
+      "lead": 4
+    },
+    {
+      "id": 236,
+      "init": "2026-11-03T00:00:00+00:00",
+      "end": "2026-11-04T07:00:00+00:00",
+      "lead": 31
+    },
+    {
+      "id": 249,
+      "init": "2026-11-02T18:00:00+00:00",
+      "end": "2026-11-04T06:00:00+00:00",
+      "lead": 36
+    }
+  ]
+}
