@@ -1,0 +1,157 @@
+{
+  "all_rows_by_local_start_month": {
+    "202601": 6974,
+    "202602": 4159,
+    "202603": 7440,
+    "202604": 7097,
+    "202605": 6015,
+    "202606": 11090,
+    "202607": 11884,
+    "202608": 8489
+  },
+  "all_rows_by_utc_start_month": {
+    "2026-01": 6917,
+    "2026-02": 4216,
+    "2026-03": 7368,
+    "2026-04": 7153,
+    "2026-05": 5984,
+    "2026-06": 11064,
+    "2026-07": 11928,
+    "2026-08": 8504,
+    "2026-09": 14
+  },
+  "bytes": 11624261,
+  "conus_candidate_hazard_row_counts_by_partition_start_only": {
+    "calibration": {
+      "Hail": 0,
+      "Thunderstorm Wind": 0,
+      "Tornado": 0
+    },
+    "nominal_verification": {
+      "Hail": 0,
+      "Thunderstorm Wind": 0,
+      "Tornado": 0
+    },
+    "train": {
+      "Hail": 403,
+      "Thunderstorm Wind": 2247,
+      "Tornado": 27
+    }
+  },
+  "conus_candidate_hazard_row_counts_by_utc_start_month": {
+    "2026-01": {
+      "Hail": 12,
+      "Thunderstorm Wind": 185,
+      "Tornado": 27,
+      "missing_or_other_tornado_rating": 1,
+      "reported_rating_F_or_EF_2_plus": 2,
+      "tornado_rows_with_continuation_fields": 6
+    },
+    "2026-02": {
+      "Hail": 175,
+      "Thunderstorm Wind": 234,
+      "Tornado": 58,
+      "missing_or_other_tornado_rating": 5,
+      "reported_rating_F_or_EF_2_plus": 1,
+      "tornado_rows_with_continuation_fields": 10
+    },
+    "2026-03": {
+      "Hail": 911,
+      "Thunderstorm Wind": 2101,
+      "Tornado": 242,
+      "missing_or_other_tornado_rating": 15,
+      "reported_rating_F_or_EF_2_plus": 15,
+      "tornado_rows_with_continuation_fields": 36
+    },
+    "2026-04": {
+      "Hail": 2366,
+      "Thunderstorm Wind": 1768,
+      "Tornado": 334,
+      "missing_or_other_tornado_rating": 44,
+      "reported_rating_F_or_EF_2_plus": 26,
+      "tornado_rows_with_continuation_fields": 58
+    },
+    "2026-05": {
+      "Hail": 1115,
+      "Thunderstorm Wind": 2185,
+      "Tornado": 144,
+      "missing_or_other_tornado_rating": 52,
+      "reported_rating_F_or_EF_2_plus": 6,
+      "tornado_rows_with_continuation_fields": 16
+    },
+    "2026-06": {
+      "Hail": 1419,
+      "Thunderstorm Wind": 5909,
+      "Tornado": 361,
+      "missing_or_other_tornado_rating": 55,
+      "reported_rating_F_or_EF_2_plus": 30,
+      "tornado_rows_with_continuation_fields": 49
+    },
+    "2026-07": {
+      "Hail": 708,
+      "Thunderstorm Wind": 5664,
+      "Tornado": 144,
+      "missing_or_other_tornado_rating": 22,
+      "reported_rating_F_or_EF_2_plus": 11,
+      "tornado_rows_with_continuation_fields": 26
+    },
+    "2026-08": {
+      "Hail": 803,
+      "Thunderstorm Wind": 4357,
+      "Tornado": 84,
+      "missing_or_other_tornado_rating": 14,
+      "reported_rating_F_or_EF_2_plus": 3,
+      "tornado_rows_with_continuation_fields": 8
+    },
+    "2026-09": {
+      "Hail": 1,
+      "Thunderstorm Wind": 4
+    }
+  },
+  "conus_state_fips_count_by_month": {
+    "2026-01": 49,
+    "2026-02": 49,
+    "2026-03": 48,
+    "2026-04": 47,
+    "2026-05": 46,
+    "2026-06": 49,
+    "2026-07": 49,
+    "2026-08": 49,
+    "2026-09": 5
+  },
+  "limitations": [
+    "Counts are reported event rows, not labels, deduplicated paths, or independent episodes.",
+    "Thunderstorm Wind and Hail rows are not filtered to the project intensity thresholds.",
+    "State presence is not geographic completeness; an empty month or cell is not a negative label.",
+    "UTC windows use start dates and do not join coverage masks or events crossing window boundaries."
+  ],
+  "quality_counts": {
+    "all_rows": 63151,
+    "duplicate_event_id_values": 0,
+    "excess_rows_on_duplicate_event_ids": 0,
+    "invalid_time_rows": 3,
+    "unparsed_utc_rows_guam_non_target": 3
+  },
+  "reported_zone_counts": {
+    "AKST-9": 266,
+    "AST-4": 215,
+    "CDT-5": 1,
+    "CST-6": 29958,
+    "EDT-4": 52,
+    "EST-5": 24703,
+    "HST-10": 82,
+    "MST-7": 6714,
+    "PDT-7": 7,
+    "PST-8": 1129,
+    "SST-11": 21
+  },
+  "schema_version": 1,
+  "sha256": "dc9f5ada3c40a567a3035a01617c400135fbc4fa64ed79ab9f00aeff1169a237",
+  "source_url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2026_c20261119.csv.gz",
+  "utc_first_begin": "2026-01-01T05:00:00+00:00",
+  "utc_last_begin": "2026-09-01T04:30:00+00:00",
+  "unparsed_utc_offset_codes": {
+    "GST10": 3
+  },
+  "conus_jurisdiction_definition": "Contiguous 48 states and the District of Columbia (state FIPS); excludes marine areas outside those codes."
+}
