@@ -1,0 +1,127 @@
+{
+  "combined_audit_sha256": "3faa8d6520add77440d359ff3c19121e5c19c7039fa2920cc11a58228b0f0e47",
+  "full_plan_forecast_only_split_audit": {
+    "forecast_only_buffer_hours": 48,
+    "init_to_end_span_gap_below_buffer_pairs": 0,
+    "minimum_init_to_end_span_gap_hours": 95.0,
+    "minimum_target_gap_hours": 115.0,
+    "same_init_cross_split_pairs": 0,
+    "same_valid_cross_split_pairs": 0,
+    "target_gap_below_buffer_pairs": 0
+  },
+  "interval_end_exclusive": "2026-09-01T00:00:00Z",
+  "interval_start_inclusive": "2026-08-13T00:00:00Z",
+  "limitations": [
+    "Overlap uses UTC hourly windows and only August coverage. Not a spatial matchup, valid-cell mask, or negative label.",
+    "Candidate reported rows and administrative episode IDs are not independently verified storms. Tornado links are candidate-only; no unflagged segment merging.",
+    "Wind positives use gusts in knots only; sustained-only and unknown wind types stay unknown. Estimated gusts remain included and counted separately by row type.",
+    "The split audit checks forecast metadata only. No observation grouping across fall partitions is possible from this snapshot; a pass cannot certify independence."
+  ],
+  "pilot_cases": 54,
+  "pilot_cases_in_august_overlap": 7,
+  "positive_pilot_hours_by_hazard": {
+    "ef2_plus": 0,
+    "hail_1in": 1,
+    "hail_2in": 0,
+    "tornado": 0,
+    "wind_50kt": 4,
+    "wind_65kt": 1
+  },
+  "positive_support": {
+    "ef2_plus": {
+      "administrative_episode_ids": 1,
+      "below_threshold_rows": 22,
+      "positive_rows": 1,
+      "positive_rows_intersecting_sampled_hours": 0,
+      "positive_rows_without_episode_id": 0,
+      "unknown_rows": 4
+    },
+    "hail_1in": {
+      "administrative_episode_ids": 118,
+      "below_threshold_rows": 52,
+      "positive_rows": 350,
+      "positive_rows_intersecting_sampled_hours": 5,
+      "positive_rows_without_episode_id": 0,
+      "unknown_rows": 0
+    },
+    "hail_2in": {
+      "administrative_episode_ids": 17,
+      "below_threshold_rows": 372,
+      "positive_rows": 30,
+      "positive_rows_intersecting_sampled_hours": 0,
+      "positive_rows_without_episode_id": 0,
+      "unknown_rows": 0
+    },
+    "tornado": {
+      "administrative_episode_ids": 15,
+      "below_threshold_rows": 0,
+      "positive_rows": 27,
+      "positive_rows_intersecting_sampled_hours": 0,
+      "positive_rows_without_episode_id": 0,
+      "unknown_rows": 0
+    },
+    "wind_50kt": {
+      "administrative_episode_ids": 317,
+      "below_threshold_rows": 94,
+      "positive_rows": 2152,
+      "positive_rows_intersecting_sampled_hours": 43,
+      "positive_rows_without_episode_id": 0,
+      "unknown_rows": 1
+    },
+    "wind_65kt": {
+      "administrative_episode_ids": 43,
+      "below_threshold_rows": 2107,
+      "positive_rows": 139,
+      "positive_rows_intersecting_sampled_hours": 1,
+      "positive_rows_without_episode_id": 0,
+      "unknown_rows": 1
+    }
+  },
+  "sampling_plan_sha256": "574ed4bc888e70645ce3ae98cafc02016fd5a5d16ffccd7912545ab0da32cd73",
+  "schema_version": 1,
+  "source_schema": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf",
+  "storm_events_sha256": "dc9f5ada3c40a567a3035a01617c400135fbc4fa64ed79ab9f00aeff1169a237",
+  "tornado_continuation_sensitivity": {
+    "0min_0km": {
+      "candidate_event_id_pairs": [
+        [
+          "1369189",
+          "1369190"
+        ]
+      ],
+      "referenced_rows": 1,
+      "unique_candidate_links": 1,
+      "unresolved_source_rows": []
+    },
+    "10min_10km": {
+      "candidate_event_id_pairs": [],
+      "referenced_rows": 1,
+      "unique_candidate_links": 0,
+      "unresolved_source_rows": [
+        "1369189"
+      ]
+    },
+    "20min_20km": {
+      "candidate_event_id_pairs": [],
+      "referenced_rows": 1,
+      "unique_candidate_links": 0,
+      "unresolved_source_rows": [
+        "1369189"
+      ]
+    },
+    "5min_5km": {
+      "candidate_event_id_pairs": [],
+      "referenced_rows": 1,
+      "unique_candidate_links": 0,
+      "unresolved_source_rows": [
+        "1369189"
+      ]
+    }
+  },
+  "unique_august_pilot_valid_hours": 7,
+  "wind_candidate_rows_by_magnitude_type": {
+    "EG": 1712,
+    "MG": 534,
+    "MS": 1
+  }
+}
