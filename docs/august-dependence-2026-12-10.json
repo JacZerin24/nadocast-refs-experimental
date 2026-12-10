@@ -1,0 +1,172 @@
+{
+  "candidate_report_rows": 2676,
+  "distinct_fixed_plan_august_hours": 53,
+  "fixed_plan_august_forecast_cases": 55,
+  "limitations": [
+    "Sensitivity on the August development overlap, not independently identified storms.",
+    "Edges use reported endpoint proximity and nonnegative interval separation; same episode ID links are tested separately. No claim of matching tornado paths.",
+    "Transitive chaining can merge unrelated systems; missing coordinates can split systems. Shared groups or same valid times must not cross future data partitions.",
+    "Fixed-plan intersection is time-only; it does not verify forecasts, complete spatial coverage, negatives, or independence in later partitions."
+  ],
+  "sampling_plan_sha256": "574ed4bc888e70645ce3ae98cafc02016fd5a5d16ffccd7912545ab0da32cd73",
+  "scenarios": [
+    {
+      "cross_office_proximity_edges": 506,
+      "groups": 713,
+      "groups_spanning_at_least_24h": 0,
+      "hazards": {
+        "ef2_plus": {
+          "groups_intersecting_fixed_plan_hours": 0,
+          "positive_dependence_groups": 1
+        },
+        "hail_1in": {
+          "groups_intersecting_fixed_plan_hours": 16,
+          "positive_dependence_groups": 147
+        },
+        "hail_2in": {
+          "groups_intersecting_fixed_plan_hours": 2,
+          "positive_dependence_groups": 16
+        },
+        "tornado": {
+          "groups_intersecting_fixed_plan_hours": 2,
+          "positive_dependence_groups": 16
+        },
+        "wind_50kt": {
+          "groups_intersecting_fixed_plan_hours": 95,
+          "positive_dependence_groups": 591
+        },
+        "wind_65kt": {
+          "groups_intersecting_fixed_plan_hours": 6,
+          "positive_dependence_groups": 55
+        }
+      },
+      "max_group_rows": 138,
+      "max_group_span_h": 5.7,
+      "max_pair_endpoint_distance_km": 40,
+      "max_pair_time_gap_h": 1,
+      "missing_usable_coordinate_rows": 0,
+      "same_ncei_episode_links": false,
+      "single_row_groups": 365
+    },
+    {
+      "cross_office_proximity_edges": 1956,
+      "groups": 407,
+      "groups_spanning_at_least_24h": 0,
+      "hazards": {
+        "ef2_plus": {
+          "groups_intersecting_fixed_plan_hours": 0,
+          "positive_dependence_groups": 1
+        },
+        "hail_1in": {
+          "groups_intersecting_fixed_plan_hours": 15,
+          "positive_dependence_groups": 109
+        },
+        "hail_2in": {
+          "groups_intersecting_fixed_plan_hours": 2,
+          "positive_dependence_groups": 16
+        },
+        "tornado": {
+          "groups_intersecting_fixed_plan_hours": 2,
+          "positive_dependence_groups": 14
+        },
+        "wind_50kt": {
+          "groups_intersecting_fixed_plan_hours": 65,
+          "positive_dependence_groups": 340
+        },
+        "wind_65kt": {
+          "groups_intersecting_fixed_plan_hours": 6,
+          "positive_dependence_groups": 45
+        }
+      },
+      "max_group_rows": 213,
+      "max_group_span_h": 9.267,
+      "max_pair_endpoint_distance_km": 80,
+      "max_pair_time_gap_h": 3,
+      "missing_usable_coordinate_rows": 0,
+      "same_ncei_episode_links": false,
+      "single_row_groups": 174
+    },
+    {
+      "cross_office_proximity_edges": 10915,
+      "groups": 235,
+      "groups_spanning_at_least_24h": 0,
+      "hazards": {
+        "ef2_plus": {
+          "groups_intersecting_fixed_plan_hours": 0,
+          "positive_dependence_groups": 1
+        },
+        "hail_1in": {
+          "groups_intersecting_fixed_plan_hours": 13,
+          "positive_dependence_groups": 86
+        },
+        "hail_2in": {
+          "groups_intersecting_fixed_plan_hours": 2,
+          "positive_dependence_groups": 14
+        },
+        "tornado": {
+          "groups_intersecting_fixed_plan_hours": 2,
+          "positive_dependence_groups": 14
+        },
+        "wind_50kt": {
+          "groups_intersecting_fixed_plan_hours": 57,
+          "positive_dependence_groups": 207
+        },
+        "wind_65kt": {
+          "groups_intersecting_fixed_plan_hours": 6,
+          "positive_dependence_groups": 39
+        }
+      },
+      "max_group_rows": 291,
+      "max_group_span_h": 22.167,
+      "max_pair_endpoint_distance_km": 160,
+      "max_pair_time_gap_h": 6,
+      "missing_usable_coordinate_rows": 0,
+      "same_ncei_episode_links": false,
+      "single_row_groups": 71
+    },
+    {
+      "cross_office_proximity_edges": 10915,
+      "groups": 171,
+      "groups_spanning_at_least_24h": 16,
+      "hazards": {
+        "ef2_plus": {
+          "groups_intersecting_fixed_plan_hours": 0,
+          "positive_dependence_groups": 1
+        },
+        "hail_1in": {
+          "groups_intersecting_fixed_plan_hours": 13,
+          "positive_dependence_groups": 75
+        },
+        "hail_2in": {
+          "groups_intersecting_fixed_plan_hours": 2,
+          "positive_dependence_groups": 14
+        },
+        "tornado": {
+          "groups_intersecting_fixed_plan_hours": 2,
+          "positive_dependence_groups": 14
+        },
+        "wind_50kt": {
+          "groups_intersecting_fixed_plan_hours": 46,
+          "positive_dependence_groups": 148
+        },
+        "wind_65kt": {
+          "groups_intersecting_fixed_plan_hours": 6,
+          "positive_dependence_groups": 33
+        }
+      },
+      "max_group_rows": 311,
+      "max_group_span_h": 172.0,
+      "max_pair_endpoint_distance_km": 160,
+      "max_pair_time_gap_h": 6,
+      "missing_usable_coordinate_rows": 0,
+      "same_ncei_episode_links": true,
+      "single_row_groups": 46
+    }
+  ],
+  "schema_version": 1,
+  "storm_events_sha256": "dc9f5ada3c40a567a3035a01617c400135fbc4fa64ed79ab9f00aeff1169a237",
+  "utc_overlap": [
+    "2026-08-13T00:00:00Z",
+    "2026-09-01T00:00:00Z"
+  ]
+}
