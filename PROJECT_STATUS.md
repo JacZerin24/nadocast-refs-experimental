@@ -48,4 +48,8 @@ To reproduce: `python scripts/audit_august_episode_support.py path/to/StormEvent
 
 To reproduce: `python scripts/audit_august_dependence.py path/to/StormEvents_details-ftp_v1.0_d2026_c20261119.csv.gz path/to/representative-sampling-plan.zip`.
 
-**Next:** inspect the longest linked groups against underlying report records and physical storm evolution, then test a conservative guard that keeps shared valid hours and candidate groups out of different partitions. Expanding August extraction alone does not close the EF2+ or September–November truth gaps.
+**August split-guard and group membership audit (December 10 UTC).** The [reproducible report](docs/august-split-guard-2026-12-10.json) shows the longest 172-hour mixed group contains 307 candidate reports from 13 forecast offices, with a 42.83-hour gap between candidate reports. The administrative links connect 15 proximity subgroups through seven bridging episode IDs. This supports using the administrative linkage as a stress case, not as a default storm identity. The new split guard independently flags duplicate UTC target-hour ends and namespaced dependence groups across partitions, including hour overlaps within multi-hour targets. Seven new focused tests passed. The 250 fixed-plan cases have no flagged shared target hours, but all 55 report-matchable cases are in August training, 30 with a candidate group; the absence of a cross-split group conflict is therefore not a fall independence test.
+
+To reproduce: `python scripts/audit_august_split_guard.py path/to/StormEvents_details-ftp_v1.0_d2026_c20261119.csv.gz path/to/representative-sampling-plan.zip`.
+
+**Next:** verify physical continuity of a small stratified set of provisional groups and freeze a conservative quarantine policy for ambiguous boundary groups. Keep the coverage mask separate and defer fall verification until the appropriate pinned observations arrive.
