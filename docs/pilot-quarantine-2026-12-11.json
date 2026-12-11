@@ -1,0 +1,199 @@
+{
+  "candidate_group_scenarios": [
+    "1h_40km",
+    "3h_80km",
+    "6h_160km",
+    "6h_160km_plus_admin"
+  ],
+  "limitations": [
+    "The frozen plan is unchanged. Exclusions are not replacement sampling.",
+    "Hazard counts are time-only candidate positive case counts, not spatial labels, independent events, or verified negatives.",
+    "No eligible report-matching windows outside August training; null means not assessed, not zero hazard support.",
+    "This historical audit does not certify later independence or authorize fitting."
+  ],
+  "overlay": {
+    "buffer_cross_split_pairs": 0,
+    "buffer_definition": "Gap between closed initialization-to-last-valid-end spans",
+    "buffer_hours": 48,
+    "case_count_after": 250,
+    "case_count_before": 250,
+    "excluded_case_count": 0,
+    "exclusions": [],
+    "minimum_cross_split_forecast_span_gap_hours": 95.0,
+    "support_after": [
+      {
+        "case_count": 17,
+        "cases_inside_august_report_matching_window": 0,
+        "cases_with_candidate_report_by_hazard": null,
+        "lead_bin": 1,
+        "split": "calibration"
+      },
+      {
+        "case_count": 17,
+        "cases_inside_august_report_matching_window": 0,
+        "cases_with_candidate_report_by_hazard": null,
+        "lead_bin": 2,
+        "split": "calibration"
+      },
+      {
+        "case_count": 16,
+        "cases_inside_august_report_matching_window": 0,
+        "cases_with_candidate_report_by_hazard": null,
+        "lead_bin": 3,
+        "split": "calibration"
+      },
+      {
+        "case_count": 50,
+        "cases_inside_august_report_matching_window": 17,
+        "cases_with_candidate_report_by_hazard": {
+          "ef2_plus": 0,
+          "hail_1in": 5,
+          "hail_2in": 1,
+          "tornado": 1,
+          "wind_50kt": 9,
+          "wind_65kt": 3
+        },
+        "lead_bin": 1,
+        "split": "train"
+      },
+      {
+        "case_count": 50,
+        "cases_inside_august_report_matching_window": 19,
+        "cases_with_candidate_report_by_hazard": {
+          "ef2_plus": 0,
+          "hail_1in": 4,
+          "hail_2in": 0,
+          "tornado": 1,
+          "wind_50kt": 7,
+          "wind_65kt": 1
+        },
+        "lead_bin": 2,
+        "split": "train"
+      },
+      {
+        "case_count": 50,
+        "cases_inside_august_report_matching_window": 19,
+        "cases_with_candidate_report_by_hazard": {
+          "ef2_plus": 0,
+          "hail_1in": 3,
+          "hail_2in": 1,
+          "tornado": 0,
+          "wind_50kt": 10,
+          "wind_65kt": 2
+        },
+        "lead_bin": 3,
+        "split": "train"
+      },
+      {
+        "case_count": 17,
+        "cases_inside_august_report_matching_window": 0,
+        "cases_with_candidate_report_by_hazard": null,
+        "lead_bin": 1,
+        "split": "verification"
+      },
+      {
+        "case_count": 17,
+        "cases_inside_august_report_matching_window": 0,
+        "cases_with_candidate_report_by_hazard": null,
+        "lead_bin": 2,
+        "split": "verification"
+      },
+      {
+        "case_count": 16,
+        "cases_inside_august_report_matching_window": 0,
+        "cases_with_candidate_report_by_hazard": null,
+        "lead_bin": 3,
+        "split": "verification"
+      }
+    ],
+    "support_before": [
+      {
+        "case_count": 17,
+        "cases_inside_august_report_matching_window": 0,
+        "cases_with_candidate_report_by_hazard": null,
+        "lead_bin": 1,
+        "split": "calibration"
+      },
+      {
+        "case_count": 17,
+        "cases_inside_august_report_matching_window": 0,
+        "cases_with_candidate_report_by_hazard": null,
+        "lead_bin": 2,
+        "split": "calibration"
+      },
+      {
+        "case_count": 16,
+        "cases_inside_august_report_matching_window": 0,
+        "cases_with_candidate_report_by_hazard": null,
+        "lead_bin": 3,
+        "split": "calibration"
+      },
+      {
+        "case_count": 50,
+        "cases_inside_august_report_matching_window": 17,
+        "cases_with_candidate_report_by_hazard": {
+          "ef2_plus": 0,
+          "hail_1in": 5,
+          "hail_2in": 1,
+          "tornado": 1,
+          "wind_50kt": 9,
+          "wind_65kt": 3
+        },
+        "lead_bin": 1,
+        "split": "train"
+      },
+      {
+        "case_count": 50,
+        "cases_inside_august_report_matching_window": 19,
+        "cases_with_candidate_report_by_hazard": {
+          "ef2_plus": 0,
+          "hail_1in": 4,
+          "hail_2in": 0,
+          "tornado": 1,
+          "wind_50kt": 7,
+          "wind_65kt": 1
+        },
+        "lead_bin": 2,
+        "split": "train"
+      },
+      {
+        "case_count": 50,
+        "cases_inside_august_report_matching_window": 19,
+        "cases_with_candidate_report_by_hazard": {
+          "ef2_plus": 0,
+          "hail_1in": 3,
+          "hail_2in": 1,
+          "tornado": 0,
+          "wind_50kt": 10,
+          "wind_65kt": 2
+        },
+        "lead_bin": 3,
+        "split": "train"
+      },
+      {
+        "case_count": 17,
+        "cases_inside_august_report_matching_window": 0,
+        "cases_with_candidate_report_by_hazard": null,
+        "lead_bin": 1,
+        "split": "verification"
+      },
+      {
+        "case_count": 17,
+        "cases_inside_august_report_matching_window": 0,
+        "cases_with_candidate_report_by_hazard": null,
+        "lead_bin": 2,
+        "split": "verification"
+      },
+      {
+        "case_count": 16,
+        "cases_inside_august_report_matching_window": 0,
+        "cases_with_candidate_report_by_hazard": null,
+        "lead_bin": 3,
+        "split": "verification"
+      }
+    ]
+  },
+  "sampling_plan_sha256": "574ed4bc888e70645ce3ae98cafc02016fd5a5d16ffccd7912545ab0da32cd73",
+  "schema_version": 1,
+  "storm_events_sha256": "dc9f5ada3c40a567a3035a01617c400135fbc4fa64ed79ab9f00aeff1169a237"
+}
