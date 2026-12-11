@@ -52,4 +52,6 @@ To reproduce: `python scripts/audit_august_dependence.py path/to/StormEvents_det
 
 To reproduce: `python scripts/audit_august_split_guard.py path/to/StormEvents_details-ftp_v1.0_d2026_c20261119.csv.gz path/to/representative-sampling-plan.zip`.
 
-**Next:** verify physical continuity of a small stratified set of provisional groups and freeze a conservative quarantine policy for ambiguous boundary groups. Keep the coverage mask separate and defer fall verification until the appropriate pinned observations arrive.
+**August continuity spot check (December 11 UTC).** The [spot-check record and pilot split policy](docs/august-continuity-spot-check.md) distinguish a confirmed county continuation from a separate tornado beginning only four minutes and 0.58 km away. A plausible cross-office MCS is retained as a dependence block, not a verified track; source narratives confirm that the longest administrative component spans multiple reported rounds. The next pilot will record and quarantine ambiguous, cross-split cases without changing the original holdout or assigning labels to unobserved windows. The NOAA index was rechecked; it still lists November 19 as the latest 2026 details release.
+
+**Next:** implement the pilot quarantine manifest for dry runs, keep the 48-hour buffer separate from verified truth coverage, and re-evaluate observational overlap when a later pinned source is available.
