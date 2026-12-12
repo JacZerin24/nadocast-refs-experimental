@@ -1,0 +1,642 @@
+{
+  "by_report_state": {
+    "AL": {
+      "wind_50kt": {
+        "qualifying_rows": 11,
+        "wind_type_EG": 11
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 11,
+        "wind_type_EG": 11
+      }
+    },
+    "AR": {
+      "wind_50kt": {
+        "qualifying_rows": 8,
+        "wind_type_EG": 8
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 2,
+        "qualifying_rows": 6,
+        "wind_type_EG": 8
+      }
+    },
+    "AZ": {
+      "wind_50kt": {
+        "qualifying_rows": 2,
+        "wind_type_EG": 2
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 2,
+        "wind_type_EG": 2
+      }
+    },
+    "CA": {
+      "wind_50kt": {
+        "below_threshold_rows": 1,
+        "wind_type_EG": 1
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 1,
+        "wind_type_EG": 1
+      }
+    },
+    "CO": {
+      "hail_1in": {
+        "below_threshold_rows": 2,
+        "qualifying_rows": 10
+      },
+      "hail_2in": {
+        "below_threshold_rows": 12
+      },
+      "wind_50kt": {
+        "qualifying_rows": 6,
+        "wind_type_EG": 1,
+        "wind_type_MG": 5
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 6,
+        "wind_type_EG": 1,
+        "wind_type_MG": 5
+      }
+    },
+    "FL": {
+      "wind_50kt": {
+        "below_threshold_rows": 5,
+        "qualifying_rows": 14,
+        "wind_type_EG": 18,
+        "wind_type_MG": 1
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 19,
+        "wind_type_EG": 18,
+        "wind_type_MG": 1
+      }
+    },
+    "GA": {
+      "wind_50kt": {
+        "below_threshold_rows": 2,
+        "qualifying_rows": 5,
+        "wind_type_EG": 7
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 7,
+        "wind_type_EG": 7
+      }
+    },
+    "IA": {
+      "ef2_plus": {
+        "unknown_intensity_rows": 1
+      },
+      "tornado": {
+        "qualifying_rows": 1
+      }
+    },
+    "ID": {
+      "wind_50kt": {
+        "qualifying_rows": 7,
+        "wind_type_EG": 2,
+        "wind_type_MG": 5
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 7,
+        "wind_type_EG": 2,
+        "wind_type_MG": 5
+      }
+    },
+    "IL": {
+      "wind_50kt": {
+        "qualifying_rows": 5,
+        "wind_type_EG": 5
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 4,
+        "qualifying_rows": 1,
+        "wind_type_EG": 5
+      }
+    },
+    "IN": {
+      "wind_50kt": {
+        "qualifying_rows": 5,
+        "wind_type_EG": 5
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 5,
+        "wind_type_EG": 5
+      }
+    },
+    "KS": {
+      "hail_1in": {
+        "below_threshold_rows": 1
+      },
+      "hail_2in": {
+        "below_threshold_rows": 1
+      },
+      "wind_50kt": {
+        "qualifying_rows": 7,
+        "wind_type_EG": 2,
+        "wind_type_MG": 5
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 5,
+        "qualifying_rows": 2,
+        "wind_type_EG": 2,
+        "wind_type_MG": 5
+      }
+    },
+    "KY": {
+      "hail_1in": {
+        "qualifying_rows": 1
+      },
+      "hail_2in": {
+        "below_threshold_rows": 1
+      },
+      "wind_50kt": {
+        "below_threshold_rows": 1,
+        "qualifying_rows": 1,
+        "wind_type_EG": 2
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 2,
+        "wind_type_EG": 2
+      }
+    },
+    "LA": {
+      "wind_50kt": {
+        "qualifying_rows": 7,
+        "wind_type_EG": 6,
+        "wind_type_MG": 1
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 6,
+        "qualifying_rows": 1,
+        "wind_type_EG": 6,
+        "wind_type_MG": 1
+      }
+    },
+    "MD": {
+      "wind_50kt": {
+        "qualifying_rows": 13,
+        "wind_type_EG": 13
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 13,
+        "wind_type_EG": 13
+      }
+    },
+    "ME": {
+      "wind_50kt": {
+        "qualifying_rows": 1,
+        "wind_type_EG": 1
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 1,
+        "wind_type_EG": 1
+      }
+    },
+    "MI": {
+      "hail_1in": {
+        "below_threshold_rows": 1
+      },
+      "hail_2in": {
+        "below_threshold_rows": 1
+      }
+    },
+    "MO": {
+      "hail_1in": {
+        "qualifying_rows": 4
+      },
+      "hail_2in": {
+        "below_threshold_rows": 4
+      },
+      "wind_50kt": {
+        "qualifying_rows": 2,
+        "wind_type_EG": 2
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 2,
+        "wind_type_EG": 2
+      }
+    },
+    "MS": {
+      "hail_1in": {
+        "below_threshold_rows": 1
+      },
+      "hail_2in": {
+        "below_threshold_rows": 1
+      },
+      "wind_50kt": {
+        "qualifying_rows": 5,
+        "wind_type_EG": 5
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 5,
+        "wind_type_EG": 5
+      }
+    },
+    "MT": {
+      "wind_50kt": {
+        "qualifying_rows": 5,
+        "wind_type_EG": 3,
+        "wind_type_MG": 2
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 5,
+        "wind_type_EG": 3,
+        "wind_type_MG": 2
+      }
+    },
+    "NC": {
+      "wind_50kt": {
+        "qualifying_rows": 8,
+        "wind_type_EG": 8
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 8,
+        "wind_type_EG": 8
+      }
+    },
+    "ND": {
+      "hail_1in": {
+        "below_threshold_rows": 1,
+        "qualifying_rows": 2
+      },
+      "hail_2in": {
+        "below_threshold_rows": 3
+      },
+      "wind_50kt": {
+        "qualifying_rows": 2,
+        "wind_type_EG": 1,
+        "wind_type_MG": 1
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 2,
+        "wind_type_EG": 1,
+        "wind_type_MG": 1
+      }
+    },
+    "NE": {
+      "hail_1in": {
+        "below_threshold_rows": 1,
+        "qualifying_rows": 10
+      },
+      "hail_2in": {
+        "below_threshold_rows": 6,
+        "qualifying_rows": 5
+      },
+      "wind_50kt": {
+        "qualifying_rows": 1,
+        "wind_type_MG": 1
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 1,
+        "wind_type_MG": 1
+      }
+    },
+    "NM": {
+      "hail_1in": {
+        "qualifying_rows": 2
+      },
+      "hail_2in": {
+        "below_threshold_rows": 2
+      },
+      "wind_50kt": {
+        "qualifying_rows": 1,
+        "wind_type_MG": 1
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 1,
+        "wind_type_MG": 1
+      }
+    },
+    "NY": {
+      "ef2_plus": {
+        "below_threshold_rows": 2
+      },
+      "tornado": {
+        "qualifying_rows": 2
+      },
+      "wind_50kt": {
+        "qualifying_rows": 8,
+        "wind_type_EG": 8
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 8,
+        "wind_type_EG": 8
+      }
+    },
+    "OH": {
+      "hail_1in": {
+        "below_threshold_rows": 1
+      },
+      "hail_2in": {
+        "below_threshold_rows": 1
+      },
+      "wind_50kt": {
+        "below_threshold_rows": 1,
+        "qualifying_rows": 4,
+        "wind_type_EG": 5
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 5,
+        "wind_type_EG": 5
+      }
+    },
+    "OK": {
+      "wind_50kt": {
+        "qualifying_rows": 4,
+        "wind_type_EG": 3,
+        "wind_type_MG": 1
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 3,
+        "qualifying_rows": 1,
+        "wind_type_EG": 3,
+        "wind_type_MG": 1
+      }
+    },
+    "PA": {
+      "wind_50kt": {
+        "qualifying_rows": 14,
+        "wind_type_EG": 14
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 14,
+        "wind_type_EG": 14
+      }
+    },
+    "SC": {
+      "wind_50kt": {
+        "below_threshold_rows": 3,
+        "qualifying_rows": 8,
+        "wind_type_EG": 11
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 11,
+        "wind_type_EG": 11
+      }
+    },
+    "SD": {
+      "hail_1in": {
+        "qualifying_rows": 3
+      },
+      "hail_2in": {
+        "below_threshold_rows": 3
+      },
+      "wind_50kt": {
+        "qualifying_rows": 4,
+        "wind_type_EG": 1,
+        "wind_type_MG": 3
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 4,
+        "wind_type_EG": 1,
+        "wind_type_MG": 3
+      }
+    },
+    "TN": {
+      "hail_1in": {
+        "qualifying_rows": 4
+      },
+      "hail_2in": {
+        "below_threshold_rows": 4
+      },
+      "wind_50kt": {
+        "qualifying_rows": 3,
+        "wind_type_EG": 3
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 3,
+        "wind_type_EG": 3
+      }
+    },
+    "TX": {
+      "wind_50kt": {
+        "qualifying_rows": 10,
+        "wind_type_EG": 2,
+        "wind_type_MG": 8
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 8,
+        "qualifying_rows": 2,
+        "wind_type_EG": 2,
+        "wind_type_MG": 8
+      }
+    },
+    "UT": {
+      "wind_50kt": {
+        "qualifying_rows": 11,
+        "wind_type_MG": 11
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 10,
+        "qualifying_rows": 1,
+        "wind_type_MG": 11
+      }
+    },
+    "VA": {
+      "wind_50kt": {
+        "below_threshold_rows": 1,
+        "qualifying_rows": 11,
+        "wind_type_EG": 12
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 12,
+        "wind_type_EG": 12
+      }
+    },
+    "WI": {
+      "hail_1in": {
+        "qualifying_rows": 1
+      },
+      "hail_2in": {
+        "below_threshold_rows": 1
+      },
+      "wind_50kt": {
+        "qualifying_rows": 2,
+        "wind_type_EG": 2
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 2,
+        "wind_type_EG": 2
+      }
+    },
+    "WV": {
+      "hail_1in": {
+        "qualifying_rows": 1
+      },
+      "hail_2in": {
+        "below_threshold_rows": 1
+      },
+      "wind_50kt": {
+        "below_threshold_rows": 2,
+        "qualifying_rows": 1,
+        "wind_type_EG": 3
+      },
+      "wind_65kt": {
+        "below_threshold_rows": 3,
+        "wind_type_EG": 3
+      }
+    },
+    "WY": {
+      "hail_1in": {
+        "qualifying_rows": 1
+      },
+      "hail_2in": {
+        "below_threshold_rows": 1
+      }
+    }
+  },
+  "conus_report_totals": {
+    "ef2_plus": {
+      "below_threshold_rows": 2,
+      "unknown_intensity_rows": 1
+    },
+    "hail_1in": {
+      "below_threshold_rows": 8,
+      "qualifying_rows": 39
+    },
+    "hail_2in": {
+      "below_threshold_rows": 42,
+      "qualifying_rows": 5
+    },
+    "tornado": {
+      "qualifying_rows": 3
+    },
+    "wind_50kt": {
+      "below_threshold_rows": 16,
+      "qualifying_rows": 196,
+      "wind_type_EG": 167,
+      "wind_type_MG": 45
+    },
+    "wind_65kt": {
+      "below_threshold_rows": 198,
+      "qualifying_rows": 14,
+      "wind_type_EG": 167,
+      "wind_type_MG": 45
+    }
+  },
+  "labels_generated": false,
+  "limitations": [
+    "Reported geography is the NCEI state field, not a path, point match, or 25-mile footprint.",
+    "A source row is counted once per hazard even if it overlaps more than one planned hour.",
+    "Magnitude classes use the existing August inventory logic, not a new label rule.",
+    "An event segment is not an independent storm, and the sampled fixed plan is not the archived subset."
+  ],
+  "ncei_schema": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf",
+  "omitted_state_hazard_or_bucket": "no matching source rows in this inventory, not a negative observation",
+  "report_state_frame": [
+    "AL",
+    "AR",
+    "AZ",
+    "CA",
+    "CO",
+    "CT",
+    "DC",
+    "DE",
+    "FL",
+    "GA",
+    "IA",
+    "ID",
+    "IL",
+    "IN",
+    "KS",
+    "KY",
+    "LA",
+    "MA",
+    "MD",
+    "ME",
+    "MI",
+    "MN",
+    "MO",
+    "MS",
+    "MT",
+    "NC",
+    "ND",
+    "NE",
+    "NH",
+    "NJ",
+    "NM",
+    "NV",
+    "NY",
+    "OH",
+    "OK",
+    "OR",
+    "PA",
+    "RI",
+    "SC",
+    "SD",
+    "TN",
+    "TX",
+    "UT",
+    "VA",
+    "VT",
+    "WA",
+    "WI",
+    "WV",
+    "WY"
+  ],
+  "sampling_plan_sha256": "574ed4bc888e70645ce3ae98cafc02016fd5a5d16ffccd7912545ab0da32cd73",
+  "schema_version": 1,
+  "scope_cases_by_split": {
+    "train": 55
+  },
+  "spatial_hazard_coverage": "unassessed",
+  "storm_events_sha256": "dc9f5ada3c40a567a3035a01617c400135fbc4fa64ed79ab9f00aeff1169a237",
+  "target_hour_ends_utc": [
+    "2026-08-13T13:00:00+00:00",
+    "2026-08-13T23:00:00+00:00",
+    "2026-08-14T06:00:00+00:00",
+    "2026-08-14T14:00:00+00:00",
+    "2026-08-14T19:00:00+00:00",
+    "2026-08-16T04:00:00+00:00",
+    "2026-08-16T06:00:00+00:00",
+    "2026-08-16T08:00:00+00:00",
+    "2026-08-16T14:00:00+00:00",
+    "2026-08-17T06:00:00+00:00",
+    "2026-08-17T16:00:00+00:00",
+    "2026-08-17T18:00:00+00:00",
+    "2026-08-18T23:00:00+00:00",
+    "2026-08-19T08:00:00+00:00",
+    "2026-08-19T10:00:00+00:00",
+    "2026-08-19T13:00:00+00:00",
+    "2026-08-19T18:00:00+00:00",
+    "2026-08-19T23:00:00+00:00",
+    "2026-08-20T01:00:00+00:00",
+    "2026-08-20T20:00:00+00:00",
+    "2026-08-21T06:00:00+00:00",
+    "2026-08-21T17:00:00+00:00",
+    "2026-08-22T02:00:00+00:00",
+    "2026-08-22T20:00:00+00:00",
+    "2026-08-23T01:00:00+00:00",
+    "2026-08-23T04:00:00+00:00",
+    "2026-08-23T07:00:00+00:00",
+    "2026-08-23T16:00:00+00:00",
+    "2026-08-23T23:00:00+00:00",
+    "2026-08-24T10:00:00+00:00",
+    "2026-08-24T15:00:00+00:00",
+    "2026-08-25T17:00:00+00:00",
+    "2026-08-26T01:00:00+00:00",
+    "2026-08-26T07:00:00+00:00",
+    "2026-08-26T13:00:00+00:00",
+    "2026-08-26T16:00:00+00:00",
+    "2026-08-27T09:00:00+00:00",
+    "2026-08-27T13:00:00+00:00",
+    "2026-08-27T23:00:00+00:00",
+    "2026-08-28T02:00:00+00:00",
+    "2026-08-28T06:00:00+00:00",
+    "2026-08-29T00:00:00+00:00",
+    "2026-08-29T01:00:00+00:00",
+    "2026-08-29T08:00:00+00:00",
+    "2026-08-29T11:00:00+00:00",
+    "2026-08-30T05:00:00+00:00",
+    "2026-08-30T07:00:00+00:00",
+    "2026-08-30T08:00:00+00:00",
+    "2026-08-30T09:00:00+00:00",
+    "2026-08-31T01:00:00+00:00",
+    "2026-08-31T09:00:00+00:00",
+    "2026-08-31T23:00:00+00:00",
+    "2026-09-01T00:00:00+00:00"
+  ],
+  "unique_target_hours": 53
+}

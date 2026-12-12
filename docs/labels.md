@@ -14,3 +14,5 @@ Treat the following as separate gates:
 4. **Partition eligibility:** apply the structural split/quarantine overlay independently. An eligible observation window is not an independent holdout.
 
 Reproduce the temporal audit with `python scripts/audit_observation_eligibility.py path/to/pinned-details.csv.gz path/to/representative-sampling-plan.zip`. It does not produce a coverage mask, labels, score, or independent support estimate.
+
+The [report-state inventory](report-evidence-2026-12-12.json) counts candidate source rows, separating qualifying, below-threshold and unknown magnitudes or ratings. It keeps measured and estimated gust types separate in the row provenance. Its geography is the reported state, not a forecast footprint. All spatial/hazard coverage remains unassessed, including where rows are present and where none appear.
