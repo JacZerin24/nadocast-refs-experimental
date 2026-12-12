@@ -1,0 +1,70 @@
+{
+  "by_split_and_lead_bin": [
+    {
+      "inside": 0,
+      "lead_bin": 1,
+      "outside": 17,
+      "split": "calibration"
+    },
+    {
+      "inside": 0,
+      "lead_bin": 2,
+      "outside": 17,
+      "split": "calibration"
+    },
+    {
+      "inside": 0,
+      "lead_bin": 3,
+      "outside": 16,
+      "split": "calibration"
+    },
+    {
+      "inside": 17,
+      "lead_bin": 1,
+      "outside": 33,
+      "split": "train"
+    },
+    {
+      "inside": 19,
+      "lead_bin": 2,
+      "outside": 31,
+      "split": "train"
+    },
+    {
+      "inside": 19,
+      "lead_bin": 3,
+      "outside": 31,
+      "split": "train"
+    },
+    {
+      "inside": 0,
+      "lead_bin": 1,
+      "outside": 17,
+      "split": "verification"
+    },
+    {
+      "inside": 0,
+      "lead_bin": 2,
+      "outside": 17,
+      "split": "verification"
+    },
+    {
+      "inside": 0,
+      "lead_bin": 3,
+      "outside": 16,
+      "split": "verification"
+    }
+  ],
+  "coverage_verified": false,
+  "full_plan_count": 250,
+  "labeling_authorized_by_this_audit": false,
+  "limitation": "Inside means eligible for candidate report inventory only. Coverage, intensity certainty, spatial match and independence are separate.",
+  "policy_version": "2026-12-12-v1",
+  "sampling_plan_sha256": "574ed4bc888e70645ce3ae98cafc02016fd5a5d16ffccd7912545ab0da32cd73",
+  "schema_version": 1,
+  "storm_events_sha256": "dc9f5ada3c40a567a3035a01617c400135fbc4fa64ed79ab9f00aeff1169a237",
+  "temporal_audit_scope": {
+    "from_inclusive_utc": "2026-08-13T00:00:00+00:00",
+    "through_exclusive_utc": "2026-09-01T00:00:00+00:00"
+  }
+}

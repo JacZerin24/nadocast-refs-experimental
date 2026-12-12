@@ -58,4 +58,6 @@ To reproduce: `python scripts/audit_august_split_guard.py path/to/StormEvents_de
 
 Reproduce with `python scripts/audit_pilot_quarantine.py path/to/StormEvents_details-ftp_v1.0_d2026_c20261119.csv.gz path/to/representative-sampling-plan.zip`. The output is an exclusion overlay, not a rewritten or rebalanced holdout.
 
-**Next:** define a versioned observation-availability and coverage gate separate from structural conflicts. Apply it only where pinned observations support the required intervals; keep fall label claims and fitting deferred.
+**Observation eligibility dry run (December 12 UTC).** The [versioned temporal audit](docs/observation-eligibility-2026-12-12.json) checked the full window for each case against the conservative August audit scope. It found 55 of 150 training cases inside the scope and none of 50 calibration or 50 nominal verification cases. This is a temporal inventory gate only; no cases are authorized for labeling by this audit. It emits no negatives, does not edit the holdout, and is independent of the structural split quarantine.
+
+**Next:** attach defensible geography and hazard-specific coverage evidence before allowing any labels; first audit a later pinned release if available. Keep all fall coverage and fitting claims deferred.
