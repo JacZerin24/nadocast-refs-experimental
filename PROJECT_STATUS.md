@@ -65,4 +65,4 @@ Reproduce with `python scripts/audit_pilot_quarantine.py path/to/StormEvents_det
 
 Reproduce with `python scripts/audit_report_evidence.py path/to/StormEvents_details-ftp_v1.0_d2026_c20261119.csv.gz path/to/representative-sampling-plan.zip`.
 
-**Next:** define a report-independent coverage evidence pilot for one hazard and footprint, including known observation outages or sampling limits and an explicit unknown state. Audit a later pinned Storm Events release when available. Keep all fall coverage and fitting claims deferred.
+**Next:** run the [preregistered KMSY wind availability pilot](docs/asos-station-coverage-pilot.md) on one public monthly file. Confirm archive timing, peak-field units and missing/QC conventions before counting usable station-hours. The source index lists the candidate file; no station observations or coverage have been assessed. A station diagnostic cannot certify grid-cell coverage. Later Storm Events revisions, fall holdout verification and fitting remain deferred.
