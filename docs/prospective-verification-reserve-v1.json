@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "registered_reserve_not_ready_to_score",
+  "registration_date_utc": "2026-12-14",
+  "forecast": {
+    "domain": "conus",
+    "components": [
+      "mean",
+      "probability"
+    ],
+    "initialization_utc_hours": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "lead_bins_hours_inclusive": [
+      [
+        1,
+        12
+      ],
+      [
+        13,
+        24
+      ],
+      [
+        25,
+        36
+      ]
+    ],
+    "require_initialization_and_valid_end_in_same_period": true,
+    "target_hour": "[valid_end-1h,valid_end)",
+    "version_status": "pin_before_acquisition"
+  },
+  "windows": [
+    {
+      "role": "calibration_reserve",
+      "start_inclusive_utc": "2027-01-04T00:00:00Z",
+      "stop_exclusive_utc": "2027-02-22T00:00:00Z"
+    },
+    {
+      "role": "embargo_excluded",
+      "start_inclusive_utc": "2027-02-22T00:00:00Z",
+      "stop_exclusive_utc": "2027-03-01T00:00:00Z"
+    },
+    {
+      "role": "blind_verification_reserve",
+      "start_inclusive_utc": "2027-03-01T00:00:00Z",
+      "stop_exclusive_utc": "2027-05-01T00:00:00Z"
+    }
+  ],
+  "conditioning_on_objects_listed": false,
+  "conditioning_on_reports_or_scores": false,
+  "acquisition_started": false,
+  "authorized_for_scoring": false
+}
