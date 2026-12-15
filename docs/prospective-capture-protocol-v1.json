@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "state": "protocol_only_not_enabled",
+  "source": {
+    "bucket": "noaa-rrfs-ops-pds",
+    "prefix_template": "refs.YYYYMMDD/",
+    "product_tokens": [
+      "mean",
+      "prob"
+    ],
+    "domain": "conus",
+    "expected_documented_release": "REFS 1.0",
+    "production_cutover_utc": "2026-11-03T12:00:00Z",
+    "per_object_version_verified": false
+  },
+  "pilot": {
+    "initialization_date_utc": "2026-12-17",
+    "calendar_selected": true,
+    "final_target_utc": "2026-12-19T06:00:00Z",
+    "minimum_snapshot_hours_after_final_target": [
+      24,
+      72
+    ],
+    "maximum_hours_after_minimum_snapshot": 12,
+    "page_size": 1000,
+    "max_pages_per_snapshot": 100,
+    "max_snapshot_attempts_per_window": 1,
+    "grib_payload_bytes": 0,
+    "allow_actions_artifact_upload": false
+  },
+  "reserve_capture_authorized": false,
+  "observations_allowed": false,
+  "scoring_authorized": false
+}
