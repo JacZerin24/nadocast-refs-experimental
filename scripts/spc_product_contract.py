@@ -6,6 +6,7 @@ not a claim of pixel-for-pixel SPC website PNG parity.
 from math import isfinite
 from numbers import Real
 from bisect import bisect_right
+from datetime import datetime, timedelta
 
 TARGETS = {
     "tornado": ("EF0+", "EF1+", "EF2+", "EF3+", "EF4+"),
@@ -16,7 +17,7 @@ TARGETS = {
 # percent: (fill RGB, stroke RGB, GIS outline width)
 TOR = {
     2: ((121,186,122),(26,115,29),1),
-    5: ((189,153,138),(127,63,39),0),
+    5: ((189,153,138),(127,63,39),0.4),
     10: ((255,228,129),(253,138,43),1),
     15: ((255,128,128),(255,0,0),1),
     30: ((255,128,255),(255,0,255),1),
@@ -42,7 +43,7 @@ CATEGORY_PALETTE = {
 }
 GENERAL_THUNDER = ((193,233,193),(85,187,85),1)
 # GIS hatch style, RGB, outline width; matplotlib hatch direction analogue.
-HATCH = {1:("esriSFSBackwardDiagonal",(0,0,0),0,"\\"),
+HATCH = {1:("esriSFSBackwardDiagonal",(0,0,0),0.5,"\\"),
          2:("esriSFSForwardDiagonal",(51,51,51),1,"/"),
          3:("esriSFSDiagonalCross",(0,0,0),1,"x")}
 MAX_CIG = {"tornado":3,"hail":2,"wind":3,"total":2}
@@ -99,11 +100,32 @@ def category(hazard, value, cig):
 
 
 def require_probability_metadata(meta):
-    """Minimum format guard, not scientific certification. Caller must verify provenance."""
+    """Structural guard only; verify immutable provenance before release."""
     if (meta.get("field_kind")!="calibrated_probability" or
-        meta.get("units")!="fraction" or meta.get("radius_statute_miles")!=25 or
-        not meta.get("calibration_id") or not meta.get("validation_id") or
-        not meta.get("valid_start_utc") or not meta.get("valid_end_utc")):
-        raise ValueError("not a documented calibrated 25-mile probability product")
-    if meta.get("window_kind") not in ("hourly","multi_hour","spc_matched_outlook"):
+        meta.get("units")!="fraction" or meta.get("radius_statute_miles")!=25):
+        raise ValueError("not a calibrated 25-mile probability product")
+    for key in ("model_id","calibration_id","validation_id","observation_revision","grid_id"):
+        if not isinstance(meta.get(key),str) or not meta[key].strip():
+            raise ValueError("missing provenance: "+key)
+    hazard=meta.get("hazard")
+    if hazard not in TARGETS or meta.get("target") not in TARGETS[hazard]:
+        raise ValueError("unknown hazard or target")
+    try:
+        issue,start,end=(datetime.fromisoformat(meta[k].replace("Z","+00:00"))
+                         for k in ("issue_utc","valid_start_utc","valid_end_utc"))
+    except (KeyError,ValueError,AttributeError,TypeError) as exc:
+        raise ValueError("invalid time metadata") from exc
+    if any(t.utcoffset()!=timedelta(0) for t in (issue,start,end)) or not issue<=start<end:
+        raise ValueError("require ordered UTC issue/start/end")
+    kind=meta.get("window_kind")
+    if kind=="hourly":
+        if end-start!=timedelta(hours=1):
+            raise ValueError("hourly duration mismatch")
+    elif kind=="multi_hour":
+        if end-start<=timedelta(hours=1):
+            raise ValueError("multi-hour duration mismatch")
+    elif kind=="spc_matched_outlook":
+        if not isinstance(meta.get("matched_spc_outlook_id"),str) or not meta["matched_spc_outlook_id"].strip():
+            raise ValueError("matched outlook provenance required")
+    else:
         raise ValueError("explicit target interval required")
