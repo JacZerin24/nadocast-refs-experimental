@@ -1,0 +1,33 @@
+name: SPC boundary fixture preflight
+on:
+  push:
+    branches: [research/spc-2026-product-contract]
+    paths: ['.github/workflows/spc-boundary-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    if: github.ref == 'refs/heads/research/spc-2026-product-contract'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Fetch pinned public NWS basemaps (not forecast data)
+        run: |
+          mkdir -p fixture-input
+          curl --fail --silent --show-error --proto '=https' --max-time 60 --max-filesize 150000000 -o fixture-input/states.zip https://www.weather.gov/source/gis/Shapefiles/County/s_16ap26.zip
+          curl --fail --silent --show-error --proto '=https' --max-time 60 --max-filesize 150000000 -o fixture-input/counties.zip https://www.weather.gov/source/gis/Shapefiles/County/c_16ap26.zip
+          curl --fail --silent --show-error --proto '=https' --max-time 60 --max-filesize 150000000 -o fixture-input/cwa.zip https://www.weather.gov/source/gis/Shapefiles/WSOM/w_16ap26.zip
+      - name: Verify checksums and render synthetic fixtures
+        run: python -m scripts.render_spc_boundary_fixture --states fixture-input/states.zip --counties fixture-input/counties.zip --cwa fixture-input/cwa.zip --output fixture-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spc-synthetic-boundary-fixtures
+          path: fixture-output
+          retention-days: 7
+          if-no-files-found: error

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "source": {
+    "authors": "Harrison, Jirak and Marsh",
+    "year": 2026,
+    "doi": "10.25923/cckr-7v25",
+    "url": "https://repository.library.noaa.gov/view/noaa/76799/noaa_76799_DS1.pdf",
+    "location": "Table 1, PDF page 4; Figure 2, PDF page 3"
+  },
+  "units": "fraction",
+  "interpretation": "Target conditional significant-hazard probabilities; not complete distributions or deterministic classification cutoffs",
+  "targets": {
+    "tornado": {
+      "threshold": "EF2+",
+      "CIG1": 0.2,
+      "CIG2": 0.3,
+      "CIG3": 0.4
+    },
+    "wind": {
+      "threshold": "65kt+",
+      "CIG1": 0.15,
+      "CIG2": 0.25,
+      "CIG3": 0.35
+    },
+    "hail": {
+      "threshold": "2.0in+",
+      "CIG1": 0.15,
+      "CIG2": 0.25
+    }
+  },
+  "approximate_CIG0_tornado": 0.07,
+  "full_distributions": "Figure 2 graphical only; exact tabulated bins not acquired",
+  "mapping_enabled": false
+}

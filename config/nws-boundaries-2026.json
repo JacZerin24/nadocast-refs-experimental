@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "valid_date": "2026-04-16",
+  "source": "https://www.weather.gov/gis/AWIPSShapefiles",
+  "layers": {
+    "states": {
+      "url": "https://www.weather.gov/source/gis/Shapefiles/County/s_16ap26.zip",
+      "md5": "a7d78a0bd4125748235d4a2124c3de65",
+      "records": 59,
+      "id": "STATE",
+      "catalog": "https://www.weather.gov/gis/USstates"
+    },
+    "counties": {
+      "url": "https://www.weather.gov/source/gis/Shapefiles/County/c_16ap26.zip",
+      "md5": "734d75df3791bdc0cbb29fd6ed75a387",
+      "records": 3352,
+      "id": "FIPS",
+      "catalog": "https://www.weather.gov/gis/Counties"
+    },
+    "cwa": {
+      "url": "https://www.weather.gov/source/gis/Shapefiles/WSOM/w_16ap26.zip",
+      "md5": "b8614c30e80d68b7ccb74ff599c57c39",
+      "records": 125,
+      "id": "CWA",
+      "catalog": "https://www.weather.gov/gis/CWABounds"
+    }
+  },
+  "status": "catalog metadata verified; archive bytes and geometry not yet verified"
+}

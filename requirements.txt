@@ -1,2 +1,5 @@
 numpy>=1.26,<3
 scipy>=1.11,<2
+matplotlib>=3.8,<4
+pyproj>=3.6,<4
+pyshp>=2.3,<3
