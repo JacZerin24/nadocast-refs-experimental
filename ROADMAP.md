@@ -15,3 +15,6 @@ Use the [evidence ledger](SCIENTIFIC_VALIDATION.md) and [artifact inventory](PRO
 | 9 | Validate products | Validate each hourly, multi-hour and daily target, including union-of-events labels, separately. Retain the raw score viewer as a research diagnostic. |
 | 10 | Automate research operations | Exercise acquisition, inference, missing-data handling, monitoring and retry/replay in private research mode. Obtain approval for operational use or publication. |
 | 11 | Demonstrate reproducibility | From a clean checkout restore the pinned inputs, environment, splits and weights. Reproduce metrics and maps within recorded tolerances and document remaining limitations. |
+
+## Mandatory SPC 2026 product acceptance gate
+See [SPC-aligned product contract](docs/spc-2026-product-contract.md). Expand label and model targets to all 14 intensity exceedances and union targets before claiming final product completeness. Independently validate conditional intensity distributions and CIG mapping; enforce nested calibrated probabilities, valid windows and support masks. Before publication verify direct SPC graphic palette and hatch parity, synthetic map rendering, and forecast skill. Preserve the existing reserve and legacy engineering results unchanged.
