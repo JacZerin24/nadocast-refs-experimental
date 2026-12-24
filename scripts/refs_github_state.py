@@ -12,7 +12,7 @@ from urllib.error import HTTPError
 
 MAX_BYTES=800_000
 MAX_RESPONSE=2_000_000
-REPO="JacZerin24/nadocast-refs-experimental"
+PUBLIC_CODE_REPO="jaczerin24/nadocast-refs-experimental"
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -21,7 +21,10 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 class GitHubState:
-    def __init__(self,token,branch,opener=None):
+    def __init__(self,token,branch,opener=None,*,repository):
+        if not isinstance(repository,str) or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",repository) or any(s in (".","..") for s in repository.split("/")) or repository.lower()==PUBLIC_CODE_REPO:
+            raise ValueError("separate private state repository required")
+        self.repository=repository
         if not isinstance(token,str) or not token or any(c.isspace() for c in token):
             raise ValueError("credential required")
         if not isinstance(branch,str) or not re.fullmatch(r"refs-state/[a-z0-9][a-z0-9-]{0,60}",branch):
@@ -33,12 +36,18 @@ class GitHubState:
     def _url(self,path):
         if not re.fullmatch(r"refs-state/\d{4}-\d{2}-\d{2}/(?:24|72)h/(?:claim|snapshot|digest)\.json",path):
             raise ValueError("invalid state path")
-        return "https://api.github.com/repos/"+REPO+"/contents/"+quote(path,safe="/")
+        return "https://api.github.com/repos/"+self.repository+"/contents/"+quote(path,safe="/")
 
     def _request(self,path,method,body=None):
         url=self._url(path)
         if method=="GET":
             url+="?"+urlencode({"ref":self.branch})
+        status,meta=self._send("https://api.github.com/repos/"+self.repository,"GET")
+        if (status!=200 or not isinstance(meta,dict) or meta.get("private") is not True or meta.get("visibility")!="private" or str(meta.get("full_name","")).lower()!=self.repository.lower()):
+            raise RuntimeError("private state repository not verified")
+        return self._send(url,method,body)
+
+    def _send(self,url,method,body=None):
         req=Request(url,data=body,method=method,headers={
             "Authorization":"Bearer "+self._token,"Accept":"application/vnd.github+json",
             "X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json",
