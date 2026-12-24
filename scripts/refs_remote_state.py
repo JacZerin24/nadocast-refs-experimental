@@ -30,6 +30,8 @@ def attempt(store, protocol, day, lag, start, end, clock, collect):
     if start.date() != expected or (start.hour, start.minute, start.second, start.microsecond) != (6, 0, 0, 0):
         raise ValueError("window not consistent with day and lag")
     first = clock()
+    if first.utcoffset() != timedelta(0):
+        raise ValueError("UTC clock required")
 
     def checked_clock():
         now = clock()
