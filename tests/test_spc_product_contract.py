@@ -49,10 +49,16 @@ class SPCContractTests(unittest.TestCase):
 
     def test_metadata(self):
         meta=dict(field_kind="calibrated_probability",units="fraction",radius_statute_miles=25,
-                  calibration_id="fixture",validation_id="fixture",valid_start_utc="2027-01-01T00:00Z",
+                  calibration_id="fixture",validation_id="fixture",model_id="fixture",observation_revision="fixture",grid_id="fixture",hazard="tornado",target="EF0+",issue_utc="2026-12-31T18:00Z",valid_start_utc="2027-01-01T00:00Z",
                   valid_end_utc="2027-01-01T01:00Z",window_kind="hourly")
         require_probability_metadata(meta)
         with self.assertRaises(ValueError):
             require_probability_metadata(dict(meta,field_kind="engineering_score"))
         with self.assertRaises(ValueError):
             require_probability_metadata(dict(meta,units="percent"))
+
+        for changes in ({"valid_end_utc":"2027-01-01T02:00Z"},{"issue_utc":"2027-01-01T02:00Z"},
+                        {"valid_start_utc":"2027-01-01T00:00"},{"target":"invalid"},
+                        {"observation_revision":""},{"window_kind":"spc_matched_outlook"}):
+            with self.assertRaises(ValueError):
+                require_probability_metadata(dict(meta,**changes))
