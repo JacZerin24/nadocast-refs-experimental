@@ -103,6 +103,21 @@ class RemoteStateTests(unittest.TestCase):
             self.run_attempt(clock=lambda:next(clocks))
         self.assertEqual(self.calls,0)
 
+    def test_midstream_rollback(self):
+        times=iter([START,START,START,START+timedelta(seconds=5),START+timedelta(seconds=4)])
+        def collect(checked):
+            checked()
+            checked()
+            return listing()
+        with self.assertRaises(RuntimeError):
+            self.run_attempt(clock=lambda:next(times),collect=collect)
+        self.assertEqual(set(self.store.data),{ROOT+"claim.json"})
+
+    def test_invalid_window(self):
+        with self.assertRaises(ValueError):
+            attempt(self.store,PROTOCOL,DAY,24,START+timedelta(days=1),END+timedelta(days=1),lambda:START,self.collect)
+        self.assertFalse(self.store.data)
+
     def test_crash_consumes_claim(self):
         def crash(checked):
             checked()
