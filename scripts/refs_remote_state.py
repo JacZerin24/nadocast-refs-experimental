@@ -2,7 +2,7 @@
 import hashlib
 import json
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from uuid import uuid4
 
 
@@ -20,23 +20,18 @@ def attempt(store, protocol, day, lag, start, end, clock, collect):
     collect receives a checked clock callback, and must use it before each
     bounded request. No retry or recovery of ownership is allowed.
     """
-    if not re.fullmatch(r"[0-9a-f]{64}", protocol):
-        raise ValueError("invalid protocol digest")
-    if date.fromisoformat(day).isoformat() != day or type(lag) is not int or lag not in (24, 72):
-        raise ValueError("invalid scope")
-    if any(t.utcoffset() != timedelta(0) for t in (start, end)) or end-start != timedelta(hours=12):
-        raise ValueError("invalid UTC window")
-    expected = date.fromisoformat(day) + timedelta(days=2 + lag//24)
-    if start.date() != expected or (start.hour, start.minute, start.second, start.microsecond) != (6, 0, 0, 0):
-        raise ValueError("window not consistent with day and lag")
+    validate_scope(protocol, day, lag, start, end)
     first = clock()
     if first.utcoffset() != timedelta(0):
         raise ValueError("UTC clock required")
+    last = first
 
     def checked_clock():
+        nonlocal last
         now = clock()
-        if now.utcoffset() != timedelta(0) or not start <= first <= now < end:
+        if now.utcoffset() != timedelta(0) or not start <= last <= now < end:
             raise RuntimeError("outside registered window or clock rollback")
+        last = now
         return now
 
     checked_clock()
@@ -52,9 +47,9 @@ def attempt(store, protocol, day, lag, start, end, clock, collect):
         raise RuntimeError("claim not confirmed")
     checked_clock()
     result = collect(checked_clock)
-    checked_clock()
+    finished = checked_clock()
     validate_listing(result, day)
-    snapshot = canonical({"claim_sha256": digest(claim), "result": result})
+    snapshot = canonical({"claim_sha256": digest(claim), "finished": finished.isoformat(), "result": result})
     snapshot_path = root + "/snapshot.json"
     if store.create(snapshot_path, snapshot) is not True or store.read(snapshot_path) != snapshot:
         raise RuntimeError("snapshot not confirmed")
@@ -62,6 +57,18 @@ def attempt(store, protocol, day, lag, start, end, clock, collect):
     if store.create(root + "/digest.json", manifest) is not True or store.read(root + "/digest.json") != manifest:
         raise RuntimeError("digest not confirmed")
     return digest(manifest)
+
+
+def validate_scope(protocol, day, lag, start, end):
+    if not isinstance(protocol, str) or not re.fullmatch(r"[0-9a-f]{64}", protocol):
+        raise ValueError("invalid protocol digest")
+    if date.fromisoformat(day).isoformat() != day or type(lag) is not int or lag not in (24, 72):
+        raise ValueError("invalid scope")
+    if any(t.utcoffset() != timedelta(0) for t in (start, end)) or end-start != timedelta(hours=12):
+        raise ValueError("invalid UTC window")
+    expected = date.fromisoformat(day) + timedelta(days=2 + lag//24)
+    if start.date() != expected or (start.hour, start.minute, start.second, start.microsecond) != (6, 0, 0, 0):
+        raise ValueError("window not consistent with day and lag")
 
 
 def validate_listing(result, day):
@@ -144,9 +151,18 @@ def replay(store, day, lag, expected_manifest_digest):
     if manifest != {"claim_sha256": digest(claim), "snapshot_sha256": digest(snapshot)}:
         raise ValueError("evidence digest mismatch")
     scope, data = json.loads(claim), json.loads(snapshot)
-    if scope["day"] != day or scope["lag"] != lag or scope["source"] != "noaa-rrfs-ops-pds":
+    if type(scope) is not dict or set(scope) != {"protocol","source","day","lag","owner","started","window_start","window_end"}:
+        raise ValueError("invalid claim schema")
+    if scope["day"] != day or type(scope["lag"]) is not int or scope["lag"] != lag or scope["source"] != "noaa-rrfs-ops-pds":
         raise ValueError("claim scope mismatch")
-    if set(data) != {"claim_sha256","result"} or data["claim_sha256"] != digest(claim):
+    if not isinstance(scope["owner"],str) or not re.fullmatch(r"[0-9a-f]{32}",scope["owner"]):
+        raise ValueError("invalid claim owner")
+    start,end,first = (datetime.fromisoformat(scope[key]) for key in ("window_start","window_end","started"))
+    validate_scope(scope["protocol"],day,lag,start,end)
+    if type(data) is not dict or set(data) != {"claim_sha256","finished","result"} or data["claim_sha256"] != digest(claim):
         raise ValueError("snapshot claim mismatch")
+    finished=datetime.fromisoformat(data["finished"])
+    if first.utcoffset() != timedelta(0) or finished.utcoffset() != timedelta(0) or not start <= first <= finished < end:
+        raise ValueError("invalid capture timestamps")
     validate_listing(data["result"],day)
     return data["result"]
