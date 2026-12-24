@@ -19,3 +19,6 @@ Provisional 15 km CONUS grid, six severe hazards, 25 statute mile radius, hourly
 
 ## Workflows
 CI runs offline unit and syntax tests. Archive audit is manually dispatched. No scheduled data collection or persistent archive is configured yet.
+
+## Required future products (SPC 2026)
+The [SPC-aligned product contract](docs/spc-2026-product-contract.md) supersedes the six-hazard pilot as the **future** product objective: 14 calibrated hazard exceedances, any severe/significant severe, separate conditional intensity groups and official NOAA GIS probability colors. Existing models and graphics remain engineering-only. No live SPC-style probability product is enabled.
