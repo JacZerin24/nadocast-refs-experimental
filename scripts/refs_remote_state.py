@@ -10,6 +10,14 @@ def canonical(value):
     return (json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
 
 
+def read_canonical(payload):
+    """Reject ambiguous or noncanonical JSON before trusting its fields."""
+    value = json.loads(payload)
+    if canonical(value) != payload:
+        raise ValueError("noncanonical evidence JSON")
+    return value
+
+
 def digest(payload):
     return hashlib.sha256(payload).hexdigest()
 
@@ -145,12 +153,12 @@ def replay(store, day, lag, expected_manifest_digest):
     manifest_bytes = store.read(root + "/digest.json")
     if digest(manifest_bytes) != expected_manifest_digest:
         raise ValueError("manifest digest mismatch")
-    manifest = json.loads(manifest_bytes)
+    manifest = read_canonical(manifest_bytes)
     claim = store.read(root + "/claim.json")
     snapshot = store.read(root + "/snapshot.json")
     if manifest != {"claim_sha256": digest(claim), "snapshot_sha256": digest(snapshot)}:
         raise ValueError("evidence digest mismatch")
-    scope, data = json.loads(claim), json.loads(snapshot)
+    scope, data = read_canonical(claim), read_canonical(snapshot)
     if type(scope) is not dict or set(scope) != {"protocol","source","day","lag","owner","started","window_start","window_end"}:
         raise ValueError("invalid claim schema")
     if scope["day"] != day or type(scope["lag"]) is not int or scope["lag"] != lag or scope["source"] != "noaa-rrfs-ops-pds":
