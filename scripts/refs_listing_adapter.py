@@ -36,7 +36,7 @@ def read_page(body, prefix, token):
     if truncated not in ("true", "false"):
         raise ValueError("invalid_truncation")
     nxt = root.findtext(NS + "NextContinuationToken")
-    if (truncated == "true" and not nxt) or (truncated == "false" and nxt is not None):
+    if (truncated == "true" and (not nxt or len(nxt) > 8192)) or (truncated == "false" and nxt is not None):
         raise ValueError("invalid_next_token")
     objects = root.findall(NS + "Contents")
     if (len(objects) > PAGE_SIZE or int(required("KeyCount")) != len(objects)):
@@ -53,9 +53,11 @@ def read_page(body, prefix, token):
             raise ValueError("invalid_object_metadata")
         keys.add(key)
         if target.fullmatch(key):
+            last_modified, etag = obj.findtext(NS + "LastModified"), obj.findtext(NS + "ETag")
+            if any(value is not None and len(value) > 1024 for value in (last_modified, etag)):
+                raise ValueError("invalid_object_metadata")
             retained.append({"key": key, "size": int(size),
-                             "last_modified": obj.findtext(NS + "LastModified"),
-                             "etag": obj.findtext(NS + "ETag")})
+                             "last_modified": last_modified, "etag": etag})
     return {"prefix": prefix, "token": token, "next_token": nxt,
             "truncated": truncated == "true", "objects": retained}, keys
 
@@ -97,14 +99,16 @@ def collect_day(day, fetch_page, max_pages=MAX_PAGES):
         except ValueError as exc:
             error = str(exc)
             break
+        # Only preserve the valid prefix of the chain. The offending page
+        # must not become replayable evidence, even as a partial page.
+        if page["truncated"] and page["next_token"] in seen_tokens:
+            error = "repeated_token"
+            break
         pages.append(page)
         if not page["truncated"]:
             return {"complete": True, "error": None, "listing_pages": pages,
                     "partial_pages": []}
         token = page["next_token"]
-        if token in seen_tokens:
-            error = "repeated_token"
-            break
         seen_tokens.add(token)
     return {"complete": False, "error": error or "page_cap",
             "listing_pages": [], "partial_pages": pages}
